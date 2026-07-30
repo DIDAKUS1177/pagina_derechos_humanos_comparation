@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="./bhr-data.js"></script>
+  <script src="./users-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    html, body { margin: 0; padding: 0; background: #0b1220; }
+    * { box-sizing: border-box; }
+    a { color: #3ddad3; }
+    a:hover { color: #6ee8e2; }
+    input::placeholder { color: {{ T.textMuted }}; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(140,150,180,0.35); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(140,150,180,0.55); }
+  </style>
+</helmet>
+
+<div style="width:100vw;height:100vh;background:{{ T.bg }};font-family:'IBM Plex Sans',system-ui,sans-serif;color:{{ T.text }};overflow:hidden;position:relative;display:flex;flex-direction:column;">
+
+<div style="height: 80px; flex-shrink: 0; background: {{ T.bannerBg }}; border-bottom: 1px solid {{ T.bannerBorder }}; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; gap: 16px; width: 100%">
+  
+  
+<div style="display: flex; align-items: center; gap: 10px; overflow: hidden; height: 75px; flex: 1; min-width: 0">
+    <sc-if value="{{ !showLogin }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ toggleSidebar }}" title="Toggle menu" style="width: 34px; height: 34px; border-radius: 8px; background: {{ T.hover }}; border: 1px solid {{ T.inputBorder }}; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; color: {{ T.bannerText }};">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </div>
+    </sc-if>
+    <img src="./assets/repsol-logo.png" style="height: 49px; width: 97px; object-fit: contain; flex-shrink: 0" alt="Repsol logo"><span style="font-size:10.5px;color:{{ T.bannerText }};letter-spacing:0.3px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">BHR COUNTRY RISK COMPASS 2026 · PROPERTY OF <a href="https://www.bizandhumanrights.com/" target="_blank" style="color:{{ T.bannerText }};text-decoration:underline;">BHR BUSINESS AND HUMAN RIGHTS</a>&nbsp;</span><div onClick="{{ toggleTheme }}" title="{{ themeLabel }}" style="width: 34px; height: 34px; border-radius: 70%; background: {{ T.hover }}; border: 1px solid {{ T.inputBorder }}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ T.textDim2 }}" stroke-width="2"><circle cx="12" cy="12" r="4" stroke="#B9C4DC"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </div>
+  </div></div>
+
+<div style="flex:1;overflow:hidden;position:relative;">
+
+<sc-if value="{{ showLogin }}" hint-placeholder-val="{{ true }}">
+<div style="width:100%;height:100%;display:grid;grid-template-columns:1.15fr 1fr;">
+  <div style="background:{{ T.heroOverlay }},url('./assets/bhr-photo.png');background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:space-between;padding:44px 48px;position:relative;overflow-y:auto;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;letter-spacing:0.3px;">BHR Country Risk Compass</span>
+      
+    </div>
+
+    <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"></div><div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;line-height:1.2;max-width:600px;">Human rights country-risk intelligence, in one view.</div>
+      <div style="font-size:14px;color:{{ T.textDim2 }};margin-top:10px;max-width:520px;line-height:1.5;">Track overall exposure and sixteen underlying indicators across 194 countries, benchmarked against your operating markets.</div>
+      <div style="display:flex;gap:32px;margin-top:18px;">
+        <div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;color:#3ddad3;">194</div>
+          <div style="font-size:13px;color:{{ T.textMuted }};margin-top:4px;">countries covered</div>
+        </div>
+        <div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;color:#3ddad3;">16</div>
+          <div style="font-size:13px;color:{{ T.textMuted }};margin-top:4px;">risk indicators</div>
+        </div>
+        <div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;color:#3ddad3;">2026</div>
+          <div style="font-size:13px;color:{{ T.textMuted }};margin-top:4px;">edition</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:12px;color:{{ T.textMuted }};margin-top:26px;">Prepared for internal client use · Confidential</div>
+      <a href="https://www.bizandhumanrights.com/" target="_blank" style="font-size:12px;color:#3ddad3;margin-top:6px;display:block;text-decoration:none;">www.bizandhumanrights.com</a>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:center;padding:48px;">
+    <form style="width:100%;max-width:380px;" onSubmit="{{ handleLogin }}">
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;margin-bottom:8px;">Sign in</div>
+      <div style="font-size:14px;color:{{ T.textDim }};margin-bottom:32px;">Access the client risk dashboard.</div>
+
+      <label style="font-size:13px;color:{{ T.textDim2 }};display:block;margin-bottom:6px;">Usuario</label>
+      <input type="text" value="{{ email }}" onChange="{{ setEmail }}" placeholder="Nombre de usuario" autocomplete="username" style="width: 100%; padding: 13px 14px; background: {{ T.panel }}; border: 1px solid {{ T.inputBorder }}; border-radius: 8px; color: {{ T.text }}; font-size: 15px; margin-bottom: 18px; outline: none">
+
+      <label style="font-size:13px;color:{{ T.textDim2 }};display:block;margin-bottom:6px;">Contraseña</label>
+      <input type="password" value="{{ password }}" onChange="{{ setPassword }}" placeholder="••••••••" autocomplete="current-password" style="width:100%;padding:13px 14px;background:{{ T.panel }};border:1px solid {{ T.inputBorder }};border-radius:8px;color:{{ T.text }};font-size:15px;margin-bottom:10px;outline:none;">
+
+      <sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:13px;color:#e08a8a;margin-bottom:14px;">{{ loginError }}</div>
+      </sc-if>
+
+      <button type="submit" style="width:100%;padding:14px;margin-top:12px;background:#22c1b0;border:none;border-radius:8px;color:#08201d;font-size:15px;font-weight:600;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;" style-hover="background:#3ddad3;">Sign in</button>
+
+      <div style="font-size:13px;color:{{ T.textMuted }};margin-top:22px;text-align:center;">Access issues? Contact your account administrator.</div>
+    </form>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ !showLogin }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;height:100%;position:relative;overflow:hidden;">
+
+  <div onClick="{{ closeSidebar }}" style="position:absolute;inset:0;background:rgba(6,10,20,0.5);z-index:25;transition:opacity 0.28s ease;opacity:{{ sidebarBackdropOpacity }};pointer-events:{{ sidebarBackdropPointer }};"></div>
+
+  <div style="position:absolute;top:0;left:0;height:100%;width:232px;background:{{ T.sidebarBg }};border-right:1px solid {{ T.border }};display:flex;flex-direction:column;padding:24px 16px;overflow:hidden;z-index:30;box-shadow:6px 0 28px rgba(0,0,0,0.3);transition:transform 0.3s cubic-bezier(0.32,0.72,0,1);transform:{{ sidebarTransform }};">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 8px;margin-bottom:36px;">
+    <span style="font-family: 'Space Grotesk',sans-serif; font-size: 15px; font-weight: 600; line-height: 1.25;">Risk Compass</span></div>
+
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <div onClick="{{ goOverview }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{ navBgOverview }};color:{{ navColorOverview }};">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="8" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect><rect x="13" y="13" width="8" height="8" rx="1.5"></rect></svg>
+        <span style="font-size:14px;font-weight:500;">Overview</span>
+      </div>
+      <div onClick="{{ goRanking }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{ navBgRanking }};color:{{ navColorRanking }};">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+        <span style="font-size:14px;font-weight:500;">Ranking</span>
+      </div>
+      <div onClick="{{ goIndicators }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{ navBgIndicators }};color:{{ navColorIndicators }};">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M11 19V5M18 19v-7"></path></svg>
+        <span style="font-size:14px;font-weight:500;">Indicators</span>
+      </div>
+      <div onClick="{{ goHeatmap }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{ navBgHeatmap }};color:{{ navColorHeatmap }};">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="4.5" height="4.5"></rect><rect x="9.75" y="3" width="4.5" height="4.5"></rect><rect x="16.5" y="3" width="4.5" height="4.5"></rect><rect x="3" y="9.75" width="4.5" height="4.5"></rect><rect x="9.75" y="9.75" width="4.5" height="4.5"></rect><rect x="16.5" y="9.75" width="4.5" height="4.5"></rect><rect x="3" y="16.5" width="4.5" height="4.5"></rect><rect x="9.75" y="16.5" width="4.5" height="4.5"></rect><rect x="16.5" y="16.5" width="4.5" height="4.5"></rect></svg>
+        <span style="font-size:14px;font-weight:500;">Risk heatmap</span>
+      </div>
+      <div onClick="{{ goProfile }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{ navBgProfile }};color:{{ navColorProfile }};">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"></circle><path d="M5 20c1.4-4 4-6 7-6s5.6 2 7 6"></path></svg>
+        <span style="font-size:14px;font-weight:500;">Country profile</span>
+      </div>
+      <div onClick="{{ goRegional }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{ navBgRegional }};color:{{ navColorRegional }};">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="4" width="6" height="10"></rect><path d="M12 4V2M12 16v2M6 10h2M16 10h2"></path></svg>
+        <span style="font-size:14px;font-weight:500;">Regional comparison</span>
+      </div>
+      <div onClick="{{ goCompare }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{ navBgCompare }};color:{{ navColorCompare }};">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4v16M17 4v16M4 9l3-3 3 3M14 15l3 3 3-3"></path></svg>
+        <span style="font-size:14px;font-weight:500;">Compare</span>
+      </div>
+    </div>
+
+    <div style="margin-top:auto;padding:14px 12px;border-top:1px solid {{ T.border }};">
+      <img src="./assets/bhr-logo.png" style="height: 73px; width: 168px; object-fit: contain; flex-shrink: 0" alt="BHR logo"><div style="font-size:12px;color:{{ T.textMuted }};line-height:1.5;">&nbsp;2026<br><br></div>
+      <div onClick="{{ handleLogout }}" style="margin-top:14px;font-size:13px;color:{{ T.textDim2 }};cursor:pointer;display:flex;align-items:center;gap:8px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
+        Log out
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;height:100%;overflow:hidden;">
+
+    <div style="height:68px;flex-shrink:0;border-bottom:1px solid {{ T.border }};display:flex;align-items:center;padding:0 32px;gap:24px;position:relative;">
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">{{ viewTitle }}</div>
+      <div style="flex:1;max-width:360px;position:relative;">
+        <input value="{{ searchQuery }}" onChange="{{ setSearchQuery }}" placeholder="Search a country…" style="width: 546px; padding: 9px 14px; background: {{ T.panel }}; border: 1px solid {{ T.inputBorder }}; border-radius: 20px; color: {{ T.text }}; font-size: 13px; outline: none; height: 26px">
+        <sc-if value="{{ hasSearchResults }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:40px;left:0;width:100%;background:{{ T.panel }};border:1px solid {{ T.inputBorder }};border-radius:10px;overflow:hidden;z-index:20;box-shadow:0 12px 32px rgba(0,0,0,0.5);">
+            <sc-for list="{{ searchResults }}" as="r" hint-placeholder-count="4">
+              <div onClick="{{ r.select }}" style="padding:10px 14px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;border-bottom:1px solid {{ T.border }};" style-hover="background:{{ T.hover }};">
+                <span>{{ r.name }}</span>
+                <span style="color:{{ r.color }};font-weight:600;">{{ r.overall }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      
+      
+    </div><div style="flex:1;overflow-y:auto;padding:28px 32px 40px;">
+
+      <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;">
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:18px 20px;">
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:8px;">Countries covered</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;">{{ kpiTotal }}</div>
+            </div>
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:18px 20px;">
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:8px;">Operating markets</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;">{{ kpiMarkets }}</div>
+            </div>
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:18px 20px;">
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:8px;">Average overall score</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;">{{ kpiAvg }}</div>
+            </div><div style="background: {{ T.panel }}; border: 1px solid {{ T.criticalBorder }}; border-radius: 12px; padding: 18px 20px; width: 312px; height: 93px">
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:8px;">Critical-risk countries</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;color:#d66e6e;">{{ kpiCritical }}</div>
+            </div>
+            
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px;">
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap;">
+                <div style="font-size:14px;font-weight:600;">Risk by country</div>
+                <select value="{{ mapMetric }}" onChange="{{ setMapMetric }}" style="padding:7px 10px;background:{{ T.bg }};border:1px solid {{ T.inputBorder }};border-radius:7px;color:{{ T.text }};font-size:12px;">
+                  <sc-for list="{{ mapMetricOptions }}" as="mm" hint-placeholder-count="6">
+                    <option value="{{ mm.value }}">{{ mm.label }}</option>
+                  </sc-for>
+                </select>
+                <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:{{ T.textDim }};">
+                  <span style="width:10px;height:10px;border-radius:2px;background:#2ea078;display:inline-block;"></span>Low
+                  <span style="width:10px;height:10px;border-radius:2px;background:#d4b24a;display:inline-block;margin-left:8px;"></span>Moderate
+                  <span style="width:10px;height:10px;border-radius:2px;background:#d66e3f;display:inline-block;margin-left:8px;"></span>High
+                  <span style="width:10px;height:10px;border-radius:2px;background:#c43a3a;display:inline-block;margin-left:8px;"></span>Critical
+                </div>
+              </div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:6px;line-height:1.5;">{{ mapExplain }}</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:12px;line-height:1.5;">▸ {{ mapConclusion }}</div>
+              <div style="height:380px;border-radius:8px;overflow:hidden;background:{{ T.panel }};">
+                <iframe ref="{{ setMapFrame }}" style="width:100%;height:100%;border:none;"></iframe>
+              </div>
+            </div>
+
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;display:flex;flex-direction:column;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+                <div style="font-size:14px;font-weight:600;">{{ topRiskHeading }}</div>
+                <div onClick="{{ toggleTopRiskSort }}" style="font-size:11px;color:{{ T.textDim2 }};cursor:pointer;padding:4px 10px;border-radius:12px;border:1px solid {{ T.inputBorder }};white-space:nowrap;">{{ topRiskSortLabel }}</div>
+              </div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ topRiskExplain }}</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:10px;line-height:1.5;">▸ {{ topRiskConclusion }}</div>
+              <div style="display:flex;flex-direction:column;gap:2px;overflow-y:auto;">
+                <sc-for list="{{ topRisk }}" as="t" hint-placeholder-count="10">
+                  <div onClick="{{ t.select }}" style="display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;cursor:pointer;" style-hover="background:{{ T.hover }};">
+                    <span style="width:20px;font-size:12px;color:{{ T.textMuted }};">{{ t.rank }}</span>
+                    <span style="flex:1;font-size:13px;">{{ t.name }}</span>
+                    <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:12px;background:{{ t.bg }};color:{{ t.color }};">{{ t.overall }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Countries by risk category</div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ distExplain }}</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:14px;line-height:1.5;">▸ {{ distConclusion }}</div>
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <sc-for list="{{ riskDistribution }}" as="rd" hint-placeholder-count="4">
+                  <div style="display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:12px;">
+                    <div style="font-size:13px;color:{{ rd.color }};">{{ rd.label }}</div>
+                    <div style="height:14px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                      <div style="height:100%;width:{{ rd.width }};background:{{ rd.color }};border-radius:5px;"></div>
+                    </div>
+                    <div style="font-size:13px;font-weight:600;text-align:right;">{{ rd.count }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+                <div style="font-size:14px;font-weight:600;">Global average by indicator</div>
+                <div style="display:flex;gap:6px;">
+                  <div onClick="{{ toggleIndAvgKey }}" style="font-size:11px;color:{{ T.textDim2 }};cursor:pointer;padding:4px 10px;border-radius:12px;border:1px solid {{ T.inputBorder }};white-space:nowrap;">Sort: {{ indAvgSortLabel }}</div>
+                  <div onClick="{{ toggleIndAvgDir }}" style="font-size:11px;color:{{ T.textDim2 }};cursor:pointer;padding:4px 10px;border-radius:12px;border:1px solid {{ T.inputBorder }};white-space:nowrap;">Flip order</div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ avgIndExplain }}</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:12px;line-height:1.5;">▸ {{ avgIndConclusion }}</div>
+              <div style="display:flex;flex-direction:column;gap:9px;max-height:260px;overflow-y:auto;">
+                <sc-for list="{{ indicatorAverages }}" as="ia" hint-placeholder-count="16">
+                  <div style="display:grid;grid-template-columns:190px 1fr 42px;align-items:center;gap:12px;">
+                    <div style="font-size:12px;color:{{ T.textDim2 }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ ia.name }}</div>
+                    <div style="height:10px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                      <div style="height:100%;width:{{ ia.width }};background:{{ ia.color }};border-radius:5px;"></div>
+                    </div>
+                    <div style="font-size:12px;font-weight:600;text-align:right;color:{{ ia.color }};">{{ ia.value }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px;">
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Most red-flagged countries</div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ topFlaggedExplain }}</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:14px;line-height:1.5;">▸ {{ topFlaggedConclusion }}</div>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <sc-for list="{{ topFlagged }}" as="tf" hint-placeholder-count="10">
+                  <div onClick="{{ tf.select }}" style="display:grid;grid-template-columns:140px 1fr 60px;align-items:center;gap:10px;cursor:pointer;">
+                    <div style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ tf.name }}</div>
+                    <div style="height:9px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                      <div style="height:100%;width:{{ tf.width }};background:#c43a3a;border-radius:5px;"></div>
+                    </div>
+                    <div style="font-size:12px;font-weight:600;text-align:right;color:#c43a3a;">{{ tf.count }}/16</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Markets vs. rest of world</div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ marketCompareExplain }}</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:16px;line-height:1.5;">▸ {{ marketCompareConclusion }}</div>
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <sc-for list="{{ marketCompare }}" as="mc" hint-placeholder-count="2">
+                  <div>
+                    <div style="font-size:12px;color:{{ T.textDim2 }};margin-bottom:6px;">{{ mc.label }}</div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <div style="flex:1;height:14px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                        <div style="height:100%;width:{{ mc.width }};background:{{ mc.color }};border-radius:5px;"></div>
+                      </div>
+                      <div style="font-size:13px;font-weight:600;width:40px;text-align:right;color:{{ mc.color }};">{{ mc.value }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;margin-top:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px;flex-wrap:wrap;">
+              <div style="font-size:14px;font-weight:600;">Pareto — where risk concentrates</div>
+              <select value="{{ paretoMetric }}" onChange="{{ setParetoMetric }}" style="padding:7px 10px;background:{{ T.bg }};border:1px solid {{ T.inputBorder }};border-radius:7px;color:{{ T.text }};font-size:12px;">
+                <sc-for list="{{ paretoMetricOptions }}" as="pm" hint-placeholder-count="3">
+                  <option value="{{ pm.value }}">{{ pm.label }}</option>
+                </sc-for>
+              </select>
+            </div>
+            <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ paretoExplain }}</div>
+            <div style="font-size:12px;color:#3ddad3;margin-bottom:16px;line-height:1.5;">▸ {{ paretoConclusion }}</div>
+
+            <div style="display:flex;gap:3px;align-items:flex-end;height:200px;">
+              <sc-for list="{{ paretoData }}" as="pb" hint-placeholder-count="16">
+                <div title="{{ pb.tooltip }}" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;position:relative;">
+                  <div style="font-size:9px;color:{{ T.textMuted }};margin-bottom:3px;white-space:nowrap;">{{ pb.cumPct }}%</div>
+                  <div style="width:70%;background:{{ pb.color }};border-radius:3px 3px 0 0;height:{{ pb.barHeightPct }}%;"></div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:3px;margin-top:6px;">
+              <sc-for list="{{ paretoData }}" as="pl" hint-placeholder-count="16">
+                <div title="{{ pl.name }}" style="flex:1;font-size:9px;color:{{ T.textDim2 }};text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;">{{ pl.shortLabel }}</div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;color:{{ T.textDim }};">
+              <span style="width:10px;height:10px;border-radius:2px;background:#c43a3a;display:inline-block;"></span>Within the top 80% cumulative share
+              <span style="width:10px;height:10px;border-radius:2px;background:#5c6989;display:inline-block;margin-left:10px;"></span>Remaining long tail
+            </div>
+          </div>
+
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;margin-top:16px;">
+            <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Markets vs. rest of world — by indicator</div>
+            <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ marketGapExplain }}</div>
+            <div style="font-size:12px;color:#3ddad3;margin-bottom:16px;line-height:1.5;">▸ {{ marketGapConclusion }}</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ marketGapRows }}" as="mg" hint-placeholder-count="16">
+                <div style="display:grid;grid-template-columns:190px 1fr 60px;align-items:center;gap:12px;">
+                  <div style="font-size:12px;color:{{ T.textDim2 }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ mg.name }}</div>
+                  <div style="position:relative;height:10px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                    <div style="position:absolute;left:{{ mg.barLeft }};width:{{ mg.barWidth }};height:100%;background:{{ mg.color }};border-radius:5px;"></div>
+                  </div>
+                  <div style="font-size:12px;font-weight:600;text-align:right;color:{{ mg.color }};">{{ mg.gapLabel }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;color:{{ T.textDim }};">
+              <span style="width:10px;height:10px;border-radius:2px;background:#2ea078;display:inline-block;"></span>Markets are safer here
+              <span style="width:10px;height:10px;border-radius:2px;background:#c43a3a;display:inline-block;margin-left:10px;"></span>Markets are riskier here
+            </div>
+          </div>
+
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;margin-top:16px;">
+            <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Indicator risk maps — small multiples</div>
+            <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:14px;line-height:1.5;">All 16 indicators side by side so patterns and regional clusters are easy to spot at a glance. Same colour scale as the main map (0 low → 10 critical). Hover a country for its exact score.</div>
+            <div style="height:560px;border-radius:8px;overflow:hidden;background:{{ T.panel }};">
+              <iframe ref="{{ setGridMapFrame }}" style="width:100%;height:100%;border:none;"></iframe>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isIndicators }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:250px 1fr;gap:16px;">
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:10px;max-height:640px;overflow-y:auto;">
+            <sc-for list="{{ indicatorList }}" as="il" hint-placeholder-count="16">
+              <div onClick="{{ il.select }}" style="padding:11px 12px;border-radius:8px;cursor:pointer;font-size:13px;margin-bottom:2px;background:{{ il.bg }};color:{{ il.color }};">{{ il.name }}</div>
+            </sc-for>
+          </div>
+
+          <div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;">
+              <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:18px 20px;">
+                <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:8px;">Global average</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;color:{{ indAvgColor }};">{{ indAvg }}</div>
+              </div>
+              <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:18px 20px;">
+                <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:8px;">Highest exposure</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;">{{ indMaxCountry }}</div>
+              </div>
+              <div style="background:{{ T.panel }};border:1px solid {{ T.criticalBorder }};border-radius:12px;padding:18px 20px;">
+                <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:8px;">Countries red-flagged</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;color:#d66e6e;">{{ indFlaggedCount }}</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+              <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;">
+                <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Top 12 — {{ indSelectedName }}</div>
+                <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ indTopExplain }}</div>
+                <div style="font-size:12px;color:#3ddad3;margin-bottom:10px;line-height:1.5;">▸ {{ indTopConclusion }}</div>
+                <div style="display:flex;flex-direction:column;gap:9px;max-height:300px;overflow-y:auto;">
+                  <sc-for list="{{ indTopCountries }}" as="tc" hint-placeholder-count="12">
+                    <div style="display:grid;grid-template-columns:1fr 90px 42px;align-items:center;gap:10px;">
+                      <div style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ tc.name }}</div>
+                      <div style="height:9px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                        <div style="height:100%;width:{{ tc.width }};background:{{ tc.color }};border-radius:5px;"></div>
+                      </div>
+                      <div style="font-size:12px;font-weight:600;text-align:right;color:{{ tc.color }};">{{ tc.value }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;">
+                <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Average by region</div>
+                <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ indRegionExplain }}</div>
+                <div style="font-size:12px;color:#3ddad3;margin-bottom:10px;line-height:1.5;">▸ {{ indRegionConclusion }}</div>
+                <div style="display:flex;flex-direction:column;gap:9px;max-height:300px;overflow-y:auto;">
+                  <sc-for list="{{ indRegionAvg }}" as="ra" hint-placeholder-count="12">
+                    <div style="display:grid;grid-template-columns:1fr 90px 42px;align-items:center;gap:10px;">
+                      <div style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ ra.name }}</div>
+                      <div style="height:9px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                        <div style="height:100%;width:{{ ra.width }};background:{{ ra.color }};border-radius:5px;"></div>
+                      </div>
+                      <div style="font-size:12px;font-weight:600;text-align:right;color:{{ ra.color }};">{{ ra.value }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Distribution — {{ indSelectedName }}</div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ indDistExplain }}</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:12px;line-height:1.5;">▸ {{ indDistConclusion }}</div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <sc-for list="{{ indDistribution }}" as="dd" hint-placeholder-count="4">
+                  <div style="display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:12px;">
+                    <div style="font-size:13px;color:{{ dd.color }};">{{ dd.label }}</div>
+                    <div style="height:14px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                      <div style="height:100%;width:{{ dd.width }};background:{{ dd.color }};border-radius:5px;"></div>
+                    </div>
+                    <div style="font-size:13px;font-weight:600;text-align:right;">{{ dd.count }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;margin-top:16px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Biggest outliers — {{ indSelectedName }}</div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">Countries where this indicator diverges most from that same country's own overall score — a spike means this specific area is far worse than their general profile; a relief means it's far better.</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:14px;line-height:1.5;">▸ {{ outlierConclusion }}</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+                <div>
+                  <div style="font-size:12px;font-weight:600;color:#e08a8a;margin-bottom:8px;">▲ Worse than their own profile</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <sc-for list="{{ outlierSpikes }}" as="os" hint-placeholder-count="5">
+                      <div style="display:grid;grid-template-columns:1fr 50px 50px;gap:8px;align-items:center;font-size:12px;">
+                        <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ os.name }}</div>
+                        <div style="text-align:right;color:{{ T.textDim2 }};">{{ os.overall }}</div>
+                        <div style="text-align:right;font-weight:600;color:#e08a8a;">{{ os.value }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:12px;font-weight:600;color:#2ea078;margin-bottom:8px;">▼ Better than their own profile</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <sc-for list="{{ outlierReliefs }}" as="or2" hint-placeholder-count="5">
+                      <div style="display:grid;grid-template-columns:1fr 50px 50px;gap:8px;align-items:center;font-size:12px;">
+                        <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ or2.name }}</div>
+                        <div style="text-align:right;color:{{ T.textDim2 }};">{{ or2.overall }}</div>
+                        <div style="text-align:right;font-weight:600;color:#2ea078;">{{ or2.value }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:10px;color:{{ T.textMuted }};margin-top:10px;">Columns: overall score · {{ indSelectedName }} score</div>
+            </div>
+
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;margin-top:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px;flex-wrap:wrap;">
+                <div style="font-size:14px;font-weight:600;">Indicator correlation</div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <select value="{{ scatterX }}" onChange="{{ setScatterX }}" style="padding:7px 10px;background:{{ T.bg }};border:1px solid {{ T.inputBorder }};border-radius:7px;color:{{ T.text }};font-size:12px;">
+                    <sc-for list="{{ indicatorOptions }}" as="sx" hint-placeholder-count="16">
+                      <option value="{{ sx.idx }}">{{ sx.name }}</option>
+                    </sc-for>
+                  </select>
+                  <span style="font-size:11px;color:{{ T.textMuted }};">vs</span>
+                  <select value="{{ scatterY }}" onChange="{{ setScatterY }}" style="padding:7px 10px;background:{{ T.bg }};border:1px solid {{ T.inputBorder }};border-radius:7px;color:{{ T.text }};font-size:12px;">
+                    <sc-for list="{{ indicatorOptions }}" as="sy" hint-placeholder-count="16">
+                      <option value="{{ sy.idx }}">{{ sy.name }}</option>
+                    </sc-for>
+                  </select>
+                </div>
+              </div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">Each dot is a country, plotted by its score on the two chosen indicators. Teal dots are operating markets.</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:14px;line-height:1.5;">▸ {{ scatterConclusion }}</div>
+              <div style="display:flex;justify-content:center;">
+                <div style="position:relative;width:100%;max-width:460px;">
+                  <svg viewBox="0 0 320 320" style="width:100%;height:auto;">
+                    <line x1="40" y1="10" x2="40" y2="290" stroke="{{ T.border }}" stroke-width="1"></line>
+                    <line x1="40" y1="290" x2="310" y2="290" stroke="{{ T.border }}" stroke-width="1"></line>
+                    <sc-for list="{{ scatterPoints }}" as="sp" hint-placeholder-count="20">
+                      <circle cx="{{ sp.cx }}" cy="{{ sp.cy }}" r="3" fill="{{ sp.color }}" fill-opacity="0.75"><title>{{ sp.tooltip }}</title></circle>
+                    </sc-for>
+                  </svg>
+                  <div style="position:absolute;left:40px;right:10px;bottom:-4px;text-align:center;font-size:10px;color:{{ T.textDim2 }};">{{ scatterXName }}</div>
+                  <div style="position:absolute;left:-6px;top:10px;bottom:30px;display:flex;align-items:center;">
+                    <div style="transform:rotate(-90deg);font-size:10px;color:{{ T.textDim2 }};white-space:nowrap;">{{ scatterYName }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isRanking }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="display:flex;gap:12px;margin-bottom:16px;align-items:center;">
+            <select value="{{ regionFilter }}" onChange="{{ setRegionFilter }}" style="padding:9px 12px;background:{{ T.panel }};border:1px solid {{ T.inputBorder }};border-radius:8px;color:{{ T.text }};font-size:13px;">
+              <option value="ALL">All regions</option>
+              <sc-for list="{{ regionOptions }}" as="rg" hint-placeholder-count="6">
+                <option value="{{ rg }}">{{ rg }}</option>
+              </sc-for>
+            </select>
+            <div onClick="{{ toggleMarketsOnly }}" style="display:flex;align-items:center;gap:8px;padding:9px 14px;background:{{ marketsToggleBg }};border:1px solid {{ T.inputBorder }};border-radius:8px;cursor:pointer;font-size:13px;">
+              <span>Operating markets only</span>
+            </div>
+            <div style="margin-left:auto;font-size:12px;color:{{ T.textDim }};">{{ rankingCount }} countries</div>
+            <button onClick="{{ exportExcel }}" style="display:flex;align-items:center;gap:8px;padding:9px 16px;background:#22c1b0;border:none;border-radius:8px;color:#08201d;font-size:13px;font-weight:600;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#08201d" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>
+              Export to Excel
+            </button>
+          </div>
+          <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:14px;line-height:1.5;">{{ rankingExplain }}</div>
+
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;overflow:hidden;">
+            <div style="display:grid;grid-template-columns:56px 1.4fr 1.2fr 110px 130px 130px;padding:12px 20px;border-bottom:1px solid {{ T.border }};font-size:11px;color:{{ T.textDim }};text-transform:uppercase;letter-spacing:0.4px;">
+              <div>Rank</div>
+              <div onClick="{{ sortByName }}" style="cursor:pointer;">Country</div>
+              <div>Region</div>
+              <div>Market</div>
+              <div>Red flags</div>
+              <div onClick="{{ sortByOverall }}" style="cursor:pointer;">Overall score</div>
+            </div>
+            <div style="max-height:400px;overflow-y:auto;">
+              <sc-for list="{{ rankingRows }}" as="row" hint-placeholder-count="12">
+                <div onClick="{{ row.select }}" style="display:grid;grid-template-columns:56px 1.4fr 1.2fr 110px 130px 130px;padding:12px 20px;border-bottom:1px solid #161f36;cursor:pointer;align-items:center;" style-hover="background:{{ T.hover }};">
+                  <div style="font-size:12px;color:{{ T.textMuted }};">{{ row.rank }}</div>
+                  <div style="font-size:13px;font-weight:500;">{{ row.name }}</div>
+                  <div style="font-size:12px;color:{{ T.textDim2 }};">{{ row.regionLabel }}</div>
+                  <div><span style="font-size:11px;padding:3px 9px;border-radius:10px;background:{{ row.marketBg }};color:{{ row.marketColor }};">{{ row.marketLabel }}</span></div>
+                  <div style="font-size:12px;color:{{ row.flagColor }};">{{ row.flagLabel }}</div>
+                  <div><span style="font-size:12px;font-weight:600;padding:3px 10px;border-radius:12px;background:{{ row.bg }};color:{{ row.color }};">{{ row.overall }}</span></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;font-size:14px;font-weight:600;margin-bottom:10px;">Full indicator data table</div>
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;overflow:auto;max-height:520px;">
+            <table style="border-collapse:collapse;font-size:12px;white-space:nowrap;min-width:100%;">
+              <thead>
+                <tr style="position:sticky;top:0;background:{{ T.panel }};z-index:1;">
+                  <th style="text-align:left;padding:10px 14px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};position:sticky;left:0;background:{{ T.panel }};">Country</th>
+                  <th style="text-align:left;padding:10px 14px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">ISO3</th>
+                  <th style="text-align:left;padding:10px 14px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">Region</th>
+                  <th style="text-align:right;padding:10px 14px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">Overall</th>
+                  <sc-for list="{{ indicatorNamesList }}" as="hn" hint-placeholder-count="16">
+                    <th style="text-align:right;padding:10px 14px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">{{ hn }}</th>
+                  </sc-for>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{ fullTableRows }}" as="tr2" hint-placeholder-count="12">
+                  <tr>
+                    <td style="padding:9px 14px;border-bottom:1px solid #161f36;font-weight:500;position:sticky;left:0;background:{{ T.panel }};">{{ tr2.name }}</td>
+                    <td style="padding:9px 14px;border-bottom:1px solid #161f36;color:{{ T.textDim2 }};">{{ tr2.iso3 }}</td>
+                    <td style="padding:9px 14px;border-bottom:1px solid #161f36;color:{{ T.textDim2 }};">{{ tr2.regionLabel }}</td>
+                    <td style="padding:9px 14px;border-bottom:1px solid #161f36;text-align:right;font-weight:600;color:{{ tr2.overallColor }};">{{ tr2.overall }}</td>
+                    <sc-for list="{{ tr2.cells }}" as="cell" hint-placeholder-count="16">
+                      <td style="padding:9px 14px;border-bottom:1px solid #161f36;text-align:right;color:{{ cell.color }};">{{ cell.value }}</td>
+                    </sc-for>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isHeatmap }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+            <select value="{{ regionFilter }}" onChange="{{ setRegionFilter }}" style="padding:9px 12px;background:{{ T.panel }};border:1px solid {{ T.inputBorder }};border-radius:8px;color:{{ T.text }};font-size:13px;">
+              <option value="ALL">All regions</option>
+              <sc-for list="{{ regionOptions }}" as="rg" hint-placeholder-count="10">
+                <option value="{{ rg }}">{{ rg }}</option>
+              </sc-for>
+            </select>
+            <div onClick="{{ toggleMarketsOnly }}" style="display:flex;align-items:center;gap:8px;padding:9px 14px;background:{{ marketsToggleBg }};border:1px solid {{ T.inputBorder }};border-radius:8px;cursor:pointer;font-size:13px;">
+              <span>Operating markets only</span>
+            </div>
+            <div style="margin-left:auto;font-size:12px;color:{{ T.textDim }};">{{ heatmapCount }} countries</div>
+          </div>
+          <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:14px;line-height:1.5;">Every country against all 16 indicators in one grid. Cell colour shows severity (0 low → 10 critical); 🚩 marks a curated red flag, ⚠️ marks the worst-scoring 20% of countries for that indicator worldwide.</div>
+
+          <div style="display:flex;align-items:center;gap:18px;margin-bottom:14px;font-size:11px;color:{{ T.textDim }};flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#2ea078;display:inline-block;"></span>Low</div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#d4b24a;display:inline-block;"></span>Moderate</div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#d66e3f;display:inline-block;"></span>High</div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#c43a3a;display:inline-block;"></span>Critical</div>
+            <div style="display:flex;align-items:center;gap:6px;">🚩 Red flag (curated)</div>
+            <div style="display:flex;align-items:center;gap:6px;">⚠️ High risk (top 20% globally)</div>
+          </div>
+
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;overflow:auto;max-height:560px;">
+            <table style="border-collapse:collapse;font-size:12px;white-space:nowrap;min-width:100%;">
+              <thead>
+                <tr style="position:sticky;top:0;background:{{ T.panel }};z-index:1;">
+                  <th style="text-align:left;padding:8px 14px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};position:sticky;left:0;background:{{ T.panel }};">Country</th>
+                  <th style="text-align:right;padding:8px 10px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">Overall</th>
+                  <sc-for list="{{ indicatorNamesList }}" as="hn" hint-placeholder-count="16">
+                    <th style="text-align:center;padding:8px 6px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};font-weight:500;max-width:60px;overflow:hidden;text-overflow:ellipsis;">{{ hn }}</th>
+                  </sc-for>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{ heatmapRows }}" as="hr2" hint-placeholder-count="12">
+                  <tr onClick="{{ hr2.select }}" style="cursor:pointer;" style-hover="background:{{ T.hover }};">
+                    <td style="padding:5px 14px;border-bottom:1px solid #161f36;font-weight:500;position:sticky;left:0;background:{{ T.panel }};">{{ hr2.name }}</td>
+                    <td style="padding:5px 10px;border-bottom:1px solid #161f36;text-align:right;font-weight:600;color:{{ hr2.overallColor }};">{{ hr2.overall }}</td>
+                    <sc-for list="{{ hr2.cells }}" as="cell" hint-placeholder-count="16">
+                      <td style="padding:3px;border-bottom:1px solid #161f36;text-align:center;">
+                        <div title="{{ cell.title }}" style="width:30px;height:22px;line-height:22px;margin:0 auto;border-radius:4px;background:{{ cell.bg }};font-size:11px;">{{ cell.badge }}</div>
+                      </td>
+                    </sc-for>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </sc-if>
+
+<sc-if value="{{ isRegional }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="display:flex;gap:10px;margin-bottom:16px;">
+            <div onClick="{{ setCompareModeRegion }}" style="padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;background:{{ compareModeRegionBg }};color:{{ compareModeRegionColor }};border:1px solid {{ T.inputBorder }};">By region</div>
+            <div onClick="{{ setCompareModeCountries }}" style="padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;background:{{ compareModeCountriesBg }};color:{{ compareModeCountriesColor }};border:1px solid {{ T.inputBorder }};">By selected countries</div>
+          </div>
+
+          <sc-if value="{{ isCompareModeRegion }}" hint-placeholder-val="{{ true }}">
+            <select value="{{ boxVariable }}" onChange="{{ setBoxVariable }}" style="padding:10px 14px;background:{{ T.panel }};border:1px solid {{ T.inputBorder }};border-radius:8px;color:{{ T.text }};font-size:14px;margin-bottom:16px;">
+              <sc-for list="{{ boxVarOptions }}" as="bv" hint-placeholder-count="6">
+                <option value="{{ bv.value }}">{{ bv.label }}</option>
+              </sc-for>
+            </select>
+          </sc-if>
+
+          <sc-if value="{{ isCompareModeCountries }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-bottom:16px;">
+              <label style="font-size:12px;color:{{ T.textDim }};display:block;margin-bottom:6px;">Add a country to compare</label>
+              <select value="" onChange="{{ addCompareCountry }}" style="padding:10px 14px;background:{{ T.panel }};border:1px solid {{ T.inputBorder }};border-radius:8px;color:{{ T.text }};font-size:14px;min-width:280px;">
+                <option value="">Choose a country…</option>
+                <sc-for list="{{ addCompareCountryOptions }}" as="ac" hint-placeholder-count="6">
+                  <option value="{{ ac.iso3 }}">{{ ac.name }}</option>
+                </sc-for>
+              </select>
+              <sc-if value="{{ hasCompareCountries }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;">
+                  <sc-for list="{{ compareCountryChips }}" as="cc" hint-placeholder-count="4">
+                    <span onClick="{{ cc.remove }}" title="Remove" style="font-size:12px;padding:5px 10px;border-radius:14px;background:{{ T.hover }};color:{{ T.text }};border:1px solid {{ T.inputBorder }};cursor:pointer;">{{ cc.name }} ×</span>
+                  </sc-for>
+                  <span onClick="{{ clearCompareCountries }}" style="font-size:12px;color:{{ T.textMuted }};cursor:pointer;text-decoration:underline;">Clear all</span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:24px;">
+            <div style="font-size:14px;font-weight:600;margin-bottom:8px;">{{ boxChartHeading }}</div>
+            <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ boxExplain }}</div>
+            <div style="font-size:12px;color:#3ddad3;margin-bottom:20px;line-height:1.5;">▸ {{ boxConclusion }}</div>
+
+            <div style="display:flex;gap:6px;align-items:flex-end;height:280px;" title="Hover a box for its full stats">
+              <sc-for list="{{ boxData }}" as="bx" hint-placeholder-count="10">
+                <div title="{{ bx.tooltip }}" style="display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;height:100%;cursor:default;">
+                  <div style="position:relative;width:100%;flex:1;">
+                    <div style="position:absolute;left:50%;transform:translateX(-50%);width:2px;bottom:{{ bx.minPct }}%;height:calc({{ bx.maxPct }}% - {{ bx.minPct }}%);background:{{ bx.color }};"></div>
+                    <div style="position:absolute;left:15%;right:15%;bottom:{{ bx.q1Pct }}%;height:calc({{ bx.q3Pct }}% - {{ bx.q1Pct }}%);background:{{ bx.color }};opacity:0.35;border:1.5px solid {{ bx.color }};border-radius:2px;"></div>
+                    <div style="position:absolute;left:10%;right:10%;bottom:{{ bx.medianPct }}%;height:2px;background:{{ bx.color }};"></div>
+                  </div>
+                  <div style="font-size:9px;color:{{ T.textDim2 }};margin-top:8px;text-align:center;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;">{{ bx.region }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:24px;margin-top:16px;">
+            <div style="font-size:14px;font-weight:600;margin-bottom:14px;">{{ boxStatsHeading }}</div>
+            <div style="overflow-x:auto;">
+              <table style="border-collapse:collapse;font-size:12px;width:100%;white-space:nowrap;">
+                <thead>
+                  <tr>
+                    <th style="text-align:left;padding:8px 12px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">{{ boxGroupLabel }}</th>
+                    <th style="text-align:right;padding:8px 12px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">N</th>
+                    <th style="text-align:right;padding:8px 12px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">Mean</th>
+                    <th style="text-align:right;padding:8px 12px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">Median</th>
+                    <th style="text-align:right;padding:8px 12px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">Std dev</th>
+                    <th style="text-align:right;padding:8px 12px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">Variance</th>
+                    <th style="text-align:right;padding:8px 12px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">Min</th>
+                    <th style="text-align:right;padding:8px 12px;border-bottom:1px solid {{ T.border }};color:{{ T.textDim }};">Max</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <sc-for list="{{ boxStatsRows }}" as="sr" hint-placeholder-count="10">
+                    <tr>
+                      <td style="padding:7px 12px;border-bottom:1px solid #161f36;font-weight:500;color:{{ sr.color }};">{{ sr.region }}</td>
+                      <td style="padding:7px 12px;border-bottom:1px solid #161f36;text-align:right;color:{{ T.textDim2 }};">{{ sr.n }}</td>
+                      <td style="padding:7px 12px;border-bottom:1px solid #161f36;text-align:right;">{{ sr.mean }}</td>
+                      <td style="padding:7px 12px;border-bottom:1px solid #161f36;text-align:right;">{{ sr.median }}</td>
+                      <td style="padding:7px 12px;border-bottom:1px solid #161f36;text-align:right;">{{ sr.stdDev }}</td>
+                      <td style="padding:7px 12px;border-bottom:1px solid #161f36;text-align:right;">{{ sr.variance }}</td>
+                      <td style="padding:7px 12px;border-bottom:1px solid #161f36;text-align:right;color:{{ T.textDim2 }};">{{ sr.min }}</td>
+                      <td style="padding:7px 12px;border-bottom:1px solid #161f36;text-align:right;color:{{ T.textDim2 }};">{{ sr.max }}</td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-bottom:18px;display:flex;gap:14px;flex-wrap:wrap;">
+          <div>
+            <label style="font-size:12px;color:{{ T.textDim }};display:block;margin-bottom:6px;">Filter by region</label>
+            <select value="{{ profileRegionFilter }}" onChange="{{ setProfileRegionFilter }}" style="padding:11px 14px;background:{{ T.panel }};border:1px solid {{ T.inputBorder }};border-radius:8px;color:{{ T.text }};font-size:14px;min-width:200px;">
+              <option value="ALL">All regions</option>
+              <sc-for list="{{ regionOptions }}" as="prg" hint-placeholder-count="10">
+                <option value="{{ prg }}">{{ prg }}</option>
+              </sc-for>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12px;color:{{ T.textDim }};display:block;margin-bottom:6px;">Select a country</label>
+            <select value="{{ profileCountryValue }}" onChange="{{ setProfileCountry }}" style="padding:11px 14px;background:{{ T.panel }};border:1px solid {{ T.inputBorder }};border-radius:8px;color:{{ T.text }};font-size:14px;min-width:280px;">
+              <sc-for list="{{ profileCountryOptions }}" as="pc" hint-placeholder-count="6">
+                <option value="{{ pc.iso3 }}">{{ pc.name }}</option>
+              </sc-for>
+            </select>
+          </div>
+        </div>
+        <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;">
+              <div>
+                <div style="font-size:12px;color:{{ T.textDim }};text-transform:uppercase;letter-spacing:0.5px;">{{ selRegion }}</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;margin-top:4px;">{{ selName }}</div>
+                <sc-if value="{{ selIsMarket }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:12px;color:#3ddad3;margin-top:6px;">Operating market</div>
+                </sc-if>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px;color:{{ T.textDim }};">Overall risk score</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:{{ selColor }};">{{ selOverall }}</div>
+                <div style="font-size:12px;color:{{ selColor }};font-weight:600;">{{ selLabel }}</div>
+              </div>
+            </div>
+
+            <sc-if value="{{ selHasFlags }}" hint-placeholder-val="{{ false }}">
+              <div style="background:{{ T.warnBg }};border:1px solid {{ T.warnBorder }};border-radius:12px;padding:16px 20px;margin-bottom:20px;">
+                <div style="font-size:13px;font-weight:600;color:{{ T.warnText }};margin-bottom:10px;">Red flags — {{ selFlagCount }} indicator(s) breach threshold</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <sc-for list="{{ selFlagChips }}" as="fc" hint-placeholder-count="3">
+                    <span style="font-size:12px;padding:5px 12px;border-radius:14px;background:{{ T.warnChipBg }};color:{{ T.warnText }};border:1px solid {{ T.warnChipBorder }};">{{ fc.label }}</span>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ selHasHighRisk }}" hint-placeholder-val="{{ false }}">
+              <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:16px 20px;margin-bottom:20px;">
+                <div style="font-size:13px;font-weight:600;color:#d4b24a;margin-bottom:2px;">⚠️ {{ selHighRiskCount }} further indicator(s) in the top 20% global risk band</div>
+                <div style="font-size:12px;color:{{ T.textDim }};">Not curated red flags, but among the worst-scoring countries worldwide on that indicator.</div>
+              </div>
+            </sc-if>
+
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:24px;margin-bottom:20px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Risk profile — radar view</div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ radarExplain }}</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:14px;line-height:1.5;">▸ {{ radarConclusion }}</div>
+              <div style="display:flex;justify-content:center;">
+                <div style="position:relative;width:420px;height:420px;flex-shrink:0;">
+                  <svg viewBox="0 0 300 300" width="420" height="420" style="position:absolute;top:0;left:0;">
+                    <sc-for list="{{ radarRings }}" as="rr" hint-placeholder-count="5">
+                      <circle cx="150" cy="150" r="{{ rr }}" fill="none" stroke="{{ T.border }}" stroke-width="1"></circle>
+                    </sc-for>
+                    <sc-for list="{{ radarAxesList }}" as="ax" hint-placeholder-count="16">
+                      <line x1="150" y1="150" x2="{{ ax.x2 }}" y2="{{ ax.y2 }}" stroke="{{ T.border }}" stroke-width="1"></line>
+                    </sc-for>
+                    <polygon points="{{ selRadarPoints }}" fill="rgba(61,218,211,0.28)" stroke="{{ accent }}" stroke-width="2.5"></polygon>
+                  </svg>
+                  <sc-for list="{{ radarTickList }}" as="rt" hint-placeholder-count="5">
+                    <div style="position:absolute;left:{{ rt.xPct }}%;top:{{ rt.yPct }}%;transform:translate(0,-50%);font-size:9px;color:{{ T.textMuted }};pointer-events:none;">{{ rt.label }}</div>
+                  </sc-for>
+                  <sc-for list="{{ radarAxesList }}" as="lb" hint-placeholder-count="16">
+                    <div style="position:absolute;left:{{ lb.lxPct }}%;top:{{ lb.lyPct }}%;transform:{{ lb.labelTransform }};font-size:10px;color:{{ T.textDim2 }};text-align:{{ lb.anchor }};white-space:nowrap;pointer-events:none;">{{ lb.label }}</div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:24px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Indicator breakdown</div>
+              <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ profileBarExplain }}</div>
+              <div style="font-size:12px;color:#3ddad3;margin-bottom:14px;line-height:1.5;">▸ {{ profileBarConclusion }}</div>
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <sc-for list="{{ selIndicatorRows }}" as="ir" hint-placeholder-count="16">
+                  <div style="display:grid;grid-template-columns:260px 1fr 50px;align-items:center;gap:14px;">
+                    <div style="font-size:13px;color:{{ ir.labelColor }};">{{ ir.badge }} {{ ir.name }}</div>
+                    <div style="height:10px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                      <div style="height:100%;width:{{ ir.width }};background:{{ ir.barColor }};border-radius:5px;"></div>
+                    </div>
+                    <div style="font-size:13px;font-weight:600;text-align:right;color:{{ ir.barColor }};">{{ ir.value }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ !hasSelection }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 0;color:{{ T.textMuted }};">
+            <div style="font-size:15px;">Search or select a country from the ranking to see its profile.</div>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ isCompare }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+            <select value="{{ compareA }}" onChange="{{ setCompareA }}" style="padding:12px 14px;background:{{ T.panel }};border:1px solid {{ T.inputBorder }};border-radius:8px;color:{{ T.text }};font-size:14px;">
+              <sc-for list="{{ allCountryOptions }}" as="op" hint-placeholder-count="6">
+                <option value="{{ op.iso3 }}">{{ op.name }}</option>
+              </sc-for>
+            </select>
+            <select value="{{ compareB }}" onChange="{{ setCompareB }}" style="padding:12px 14px;background:{{ T.panel }};border:1px solid {{ T.inputBorder }};border-radius:8px;color:{{ T.text }};font-size:14px;">
+              <sc-for list="{{ allCountryOptions }}" as="op2" hint-placeholder-count="6">
+                <option value="{{ op2.iso3 }}">{{ op2.name }}</option>
+              </sc-for>
+            </select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;text-align:center;">
+              <div style="font-size:13px;color:{{ T.textDim }};">{{ cmpAName }}</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:{{ cmpAColor }};margin-top:6px;">{{ cmpAOverall }}</div>
+            </div>
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;text-align:center;">
+              <div style="font-size:13px;color:{{ T.textDim }};">{{ cmpBName }}</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:{{ cmpBColor }};margin-top:6px;">{{ cmpBOverall }}</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;">
+              <div style="font-size:13px;font-weight:600;margin-bottom:10px;text-align:center;">{{ cmpAName }} — risk profile</div>
+              <div style="display:flex;justify-content:center;">
+                <div style="position:relative;width:280px;height:280px;flex-shrink:0;">
+                  <svg viewBox="0 0 300 300" width="280" height="280" style="position:absolute;top:0;left:0;">
+                    <sc-for list="{{ radarRings }}" as="rrA" hint-placeholder-count="5">
+                      <circle cx="150" cy="150" r="{{ rrA }}" fill="none" stroke="{{ T.border }}" stroke-width="1"></circle>
+                    </sc-for>
+                    <sc-for list="{{ radarAxesList }}" as="axA" hint-placeholder-count="16">
+                      <line x1="150" y1="150" x2="{{ axA.x2 }}" y2="{{ axA.y2 }}" stroke="{{ T.border }}" stroke-width="1"></line>
+                    </sc-for>
+                    <polygon points="{{ cmpARadarPoints }}" fill="{{ cmpAFill }}" stroke="{{ cmpAColor }}" stroke-width="2"></polygon>
+                  </svg>
+                  <sc-for list="{{ radarAxesList }}" as="lbA" hint-placeholder-count="16">
+                    <div style="position:absolute;left:{{ lbA.lxPct }}%;top:{{ lbA.lyPct }}%;transform:{{ lbA.labelTransform }};font-size:8px;color:{{ T.textMuted }};text-align:{{ lbA.anchor }};white-space:nowrap;pointer-events:none;max-width:70px;overflow:hidden;text-overflow:ellipsis;">{{ lbA.label }}</div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+            <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:20px;">
+              <div style="font-size:13px;font-weight:600;margin-bottom:10px;text-align:center;">{{ cmpBName }} — risk profile</div>
+              <div style="display:flex;justify-content:center;">
+                <div style="position:relative;width:280px;height:280px;flex-shrink:0;">
+                  <svg viewBox="0 0 300 300" width="280" height="280" style="position:absolute;top:0;left:0;">
+                    <sc-for list="{{ radarRings }}" as="rrB" hint-placeholder-count="5">
+                      <circle cx="150" cy="150" r="{{ rrB }}" fill="none" stroke="{{ T.border }}" stroke-width="1"></circle>
+                    </sc-for>
+                    <sc-for list="{{ radarAxesList }}" as="axB" hint-placeholder-count="16">
+                      <line x1="150" y1="150" x2="{{ axB.x2 }}" y2="{{ axB.y2 }}" stroke="{{ T.border }}" stroke-width="1"></line>
+                    </sc-for>
+                    <polygon points="{{ cmpBRadarPoints }}" fill="{{ cmpBFill }}" stroke="{{ cmpBColor }}" stroke-width="2"></polygon>
+                  </svg>
+                  <sc-for list="{{ radarAxesList }}" as="lbB" hint-placeholder-count="16">
+                    <div style="position:absolute;left:{{ lbB.lxPct }}%;top:{{ lbB.lyPct }}%;transform:{{ lbB.labelTransform }};font-size:8px;color:{{ T.textMuted }};text-align:{{ lbB.anchor }};white-space:nowrap;pointer-events:none;max-width:70px;overflow:hidden;text-overflow:ellipsis;">{{ lbB.label }}</div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:24px;margin-bottom:20px;">
+            <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Global percentile rank</div>
+            <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:14px;line-height:1.5;">Where each country's overall score falls among all 194 countries (0 = safest, 100 = riskiest).</div>
+            <div style="display:flex;flex-direction:column;gap:24px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:{{ T.textDim2 }};margin-bottom:6px;"><span>{{ cmpAName }}</span><span style="font-weight:600;color:{{ cmpAColor }};">{{ cmpAPercentile }}th percentile</span></div>
+                <div style="position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#2ea078,#d4b24a,#d66e3f,#c43a3a);">
+                  <div style="position:absolute;top:-4px;left:{{ cmpAPercentile }}%;width:16px;height:16px;border-radius:50%;background:{{ T.panel }};border:3px solid {{ cmpAColor }};transform:translateX(-50%);"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:{{ T.textDim2 }};margin-bottom:6px;"><span>{{ cmpBName }}</span><span style="font-weight:600;color:{{ cmpBColor }};">{{ cmpBPercentile }}th percentile</span></div>
+                <div style="position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#2ea078,#d4b24a,#d66e3f,#c43a3a);">
+                  <div style="position:absolute;top:-4px;left:{{ cmpBPercentile }}%;width:16px;height:16px;border-radius:50%;background:{{ T.panel }};border:3px solid {{ cmpBColor }};transform:translateX(-50%);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:24px;margin-bottom:20px;">
+            <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Biggest gaps</div>
+            <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">The 6 indicators where {{ cmpAName }} and {{ cmpBName }} differ the most — useful to spot where the two countries diverge sharply.</div>
+            <div style="font-size:12px;color:#3ddad3;margin-bottom:14px;line-height:1.5;">▸ {{ gapConclusion }}</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ topGaps }}" as="gp" hint-placeholder-count="6">
+                <div style="display:grid;grid-template-columns:200px 1fr 46px;align-items:center;gap:12px;">
+                  <div style="font-size:12px;color:{{ T.textDim2 }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ gp.name }}</div>
+                  <div style="height:10px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                    <div style="height:100%;width:{{ gp.width }};background:#e08a3d;border-radius:5px;"></div>
+                  </div>
+                  <div style="font-size:12px;font-weight:600;text-align:right;color:#e08a3d;">{{ gp.value }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:{{ T.panel }};border:1px solid {{ T.border }};border-radius:12px;padding:24px;">
+            <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Indicator comparison</div>
+            <div style="font-size:12px;color:{{ T.textDim }};margin-bottom:4px;line-height:1.5;">{{ compareExplain }}</div>
+            <div style="font-size:12px;color:#3ddad3;margin-bottom:14px;line-height:1.5;">▸ {{ compareConclusion }}</div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <sc-for list="{{ compareRows }}" as="cr" hint-placeholder-count="16">
+                <div>
+                  <div style="font-size:13px;color:{{ T.textDim2 }};margin-bottom:6px;">{{ cr.name }}</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <div style="flex:1;height:9px;background:{{ T.border }};border-radius:5px;overflow:hidden;direction:rtl;">
+                        <div style="height:100%;width:{{ cr.widthA }};background:{{ cr.colorA }};border-radius:5px;"></div>
+                      </div>
+                      <span style="font-size:12px;font-weight:600;width:36px;color:{{ cr.colorA }};">{{ cr.valueA }}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="font-size:12px;font-weight:600;width:36px;color:{{ cr.colorB }};">{{ cr.valueB }}</span>
+                      <div style="flex:1;height:9px;background:{{ T.border }};border-radius:5px;overflow:hidden;">
+                        <div style="height:100%;width:{{ cr.widthB }};background:{{ cr.colorB }};border-radius:5px;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+
+    
+  </div>
+</div>
+</sc-if>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;light&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Appearance&quot;},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#5b8cff&quot;,&quot;options&quot;:[&quot;#3ddad3&quot;,&quot;#5b8cff&quot;,&quot;#f5c451&quot;,&quot;#e08a8a&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Appearance&quot;},&quot;criticalThreshold&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:8,&quot;min&quot;:5,&quot;max&quot;:9.5,&quot;step&quot;:0.5,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Risk model&quot;}}">
+function riskColor(score) {
+  if (score == null) return '#5c6989';
+  if (score < 3) return '#2ea078';
+  if (score < 5) return '#d4b24a';
+  if (score < 7.5) return '#d66e3f';
+  return '#c43a3a';
+}
+function riskBg(score) {
+  if (score == null) return '#1c2740';
+  if (score < 3) return 'rgba(46,160,120,0.16)';
+  if (score < 5) return 'rgba(212,178,74,0.16)';
+  if (score < 7.5) return 'rgba(214,110,63,0.16)';
+  return 'rgba(196,58,58,0.18)';
+}
+function riskLabel(score) {
+  if (score == null) return '—';
+  if (score < 3) return 'Low risk';
+  if (score < 5) return 'Moderate risk';
+  if (score < 7.5) return 'High risk';
+  return 'Critical risk';
+}
+function titleCase(s) {
+  return s.split(' ').map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+}
+
+const RADAR_R = 120, RADAR_C = 150;
+const RADAR_RING_FRACS = [0.2, 0.4, 0.6, 0.8, 1.0];
+const SHORT_NAMES = ["Standard of living","Child labour","Environmental rights","Equality at work","Forced labour","Freedom of association","Indigenous peoples","Job security","Land & property","Occupational health","Privacy","Public safety","Social security","Violence at work","Working time","Climate change"];
+function radarTicks() {
+  return RADAR_RING_FRACS.map(f => {
+    const y = RADAR_C - RADAR_R * f;
+    return { xPct: +((RADAR_C + 6) / 3).toFixed(2), yPct: +(y / 3).toFixed(2), label: String(Math.round(f * 10)) };
+  });
+}
+function radarAxes() {
+  return SHORT_NAMES.map((label, i) => {
+    const angle = -Math.PI / 2 + i * (2 * Math.PI / 16);
+    const x2 = +(RADAR_C + RADAR_R * Math.cos(angle)).toFixed(1);
+    const y2 = +(RADAR_C + RADAR_R * Math.sin(angle)).toFixed(1);
+    const lr = RADAR_R + 24;
+    const lx = +(RADAR_C + lr * Math.cos(angle)).toFixed(1);
+    const ly = +(RADAR_C + lr * Math.sin(angle)).toFixed(1);
+    let anchor = 'center', transform = 'translate(-50%,-50%)';
+    if (Math.cos(angle) > 0.25) { anchor = 'left'; transform = 'translate(2px,-50%)'; }
+    else if (Math.cos(angle) < -0.25) { anchor = 'right'; transform = 'translate(calc(-100% - 2px),-50%)'; }
+    const lxPct = +(lx / 3).toFixed(2), lyPct = +(ly / 3).toFixed(2);
+    return { x2, y2, lx, ly, anchor, label, lxPct, lyPct, labelTransform: transform };
+  });
+}
+function radarPointsStr(values) {
+  return values.map((v, i) => {
+    const angle = -Math.PI / 2 + i * (2 * Math.PI / 16);
+    const r = Math.max(0, Math.min(1, v / 10)) * RADAR_R;
+    return (RADAR_C + r * Math.cos(angle)).toFixed(1) + ',' + (RADAR_C + r * Math.sin(angle)).toFixed(1);
+  }).join(' ');
+}
+function quartile(sorted, q) {
+  const pos = (sorted.length - 1) * q;
+  const base = Math.floor(pos), rest = pos - base;
+  if (sorted[base + 1] !== undefined) return sorted[base] + rest * (sorted[base + 1] - sorted[base]);
+  return sorted[base];
+}
+const DARK_THEME = { bg:'#0b1220', panel:'#111a2e', border:'#1c2740', sidebarBg:'#0e1626', text:'#e7ecf5', textDim:'#8b98b8', textDim2:'#9aa7c7', textMuted:'#5c6989', inputBorder:'#26314d', hover:'#16213a', criticalBorder:'#291d1d', warnBg:'#1e1519', warnBorder:'#3a2126', warnText:'#e08a8a', warnChipBg:'#2b191c', warnChipBorder:'#47262b', bannerBg:'#0a1a33', bannerBorder:'#1c2a4a', bannerText:'#c3cbe0', heroOverlay:'linear-gradient(160deg,rgba(13,23,48,0.88) 0%,rgba(11,18,32,0.90) 60%,rgba(10,26,34,0.92) 100%)' };
+const LIGHT_THEME = { bg:'#eef1f7', panel:'#ffffff', border:'#dde3ef', sidebarBg:'#ffffff', text:'#1a2333', textDim:'#5b6579', textDim2:'#48536b', textMuted:'#8994ab', inputBorder:'#d7dce8', hover:'#eaf6f5', criticalBorder:'#f3d6d6', warnBg:'#fdf1f1', warnBorder:'#f3d0d0', warnText:'#b23b3b', warnChipBg:'#fbe4e4', warnChipBorder:'#f0c6c6', bannerBg:'#ffffff', bannerBorder:'#dde3ef', bannerText:'#48536b', heroOverlay:'linear-gradient(160deg,rgba(255,255,255,0.93) 0%,rgba(244,247,251,0.90) 60%,rgba(255,255,255,0.95) 100%)' };
+
+class Component extends DCLogic {
+  state = {
+    loggedIn: false,
+    email: '',
+    password: '',
+    loginError: '',
+    view: 'overview',
+    searchQuery: '',
+    selectedIso3: null,
+    regionFilter: 'ALL',
+    marketsOnly: false,
+    sortKey: 'overall',
+    sortDir: 'desc',
+    compareA: null,
+    compareB: null,
+    selectedIndicator: 0,
+    theme: 'dark',
+    boxVariable: 'overall',
+    mapMetric: 'overall',
+    sidebarCollapsed: false,
+    compareMode: 'region',
+    compareCountries: [],
+    profileRegionFilter: 'ALL',
+    topRiskSortDir: 'desc',
+    indAvgSortDir: 'desc',
+    indAvgSortKey: 'value',
+    paretoMetric: 'redFlags',
+    scatterX: 0,
+    scatterY: 4,
+  };
+
+  constructor(props) {
+    super(props);
+    this.state.theme = this.props.defaultTheme || 'dark';
+  }
+
+  mapFrameEl = null;
+  mapReady = false;
+  lastTheme = null;
+  lastMapMetric = null;
+  gridMapFrameEl = null;
+  gridMapReady = false;
+
+  componentDidMount() {
+    const countries = window.BHR_COUNTRIES || [];
+    if (countries.length > 1) {
+      this.state.compareA = countries[0].iso3;
+      this.state.compareB = countries[1].iso3;
+    }
+    this.lastTheme = this.state.theme;
+    this.lastMapMetric = this.state.mapMetric;
+    window.addEventListener('message', this.onMapMessage);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('message', this.onMapMessage);
+  }
+  componentDidUpdate(prevProps) {
+    const themeChanged = this.lastTheme !== this.state.theme;
+    const metricChanged = this.lastMapMetric !== this.state.mapMetric;
+    this.lastTheme = this.state.theme;
+    this.lastMapMetric = this.state.mapMetric;
+    if (themeChanged || metricChanged) this.postMapInit();
+    if (themeChanged) this.postGridMapInit();
+  }
+
+  onMapMessage = (e) => {
+    const msg = e.data;
+    if (!msg || !msg.type) return;
+    if (msg.type === 'bhr-map-ready') {
+      this.mapReady = true;
+      this.postMapInit();
+      this.gridMapReady = true;
+      this.postGridMapInit();
+    } else if (msg.type === 'bhr-map-select') {
+      this.selectCountry(msg.iso3, 'profile');
+    }
+  };
+
+  setGridMapFrame = (el) => {
+    this.gridMapFrameEl = el;
+    if (el) {
+      this.gridMapReady = false;
+      el.src = './world-map.html?theme=' + this.state.theme;
+      setTimeout(() => { if (this.gridMapFrameEl === el) this.postGridMapInit(); }, 400);
+    }
+  };
+
+  postGridMapInit() {
+    if (this.gridMapFrameEl && this.gridMapFrameEl.contentWindow) {
+      const names = window.BHR_INDICATOR_NAMES || [];
+      const countries = window.BHR_COUNTRIES || [];
+      const metrics = names.map((label, i) => {
+        const byName = {};
+        countries.forEach(c => { byName[c.mapName] = c.indicators[i]; });
+        return { label, byName };
+      });
+      this.gridMapFrameEl.contentWindow.postMessage({ type: 'bhr-map-grid-init', metrics, theme: this.state.theme }, '*');
+    }
+  }
+
+  setMapFrame = (el) => {
+    this.mapFrameEl = el;
+    if (el) {
+      this.mapReady = false;
+      el.src = './world-map.html?theme=' + this.state.theme;
+      setTimeout(() => { if (this.mapFrameEl === el) this.postMapInit(); }, 400);
+    }
+  };
+
+  postMapInit() {
+    if (this.mapFrameEl && this.mapFrameEl.contentWindow) {
+      const names = window.BHR_INDICATOR_NAMES || [];
+      const metric = this.state.mapMetric;
+      const metricLabel = metric === 'overall' ? 'Overall risk' : names[+metric];
+      const countries = (window.BHR_COUNTRIES || []).map(c => ({
+        ...c, value: metric === 'overall' ? c.overall : c.indicators[+metric],
+      }));
+      this.mapFrameEl.contentWindow.postMessage({ type: 'bhr-map-init', countries, theme: this.state.theme, metricLabel }, '*');
+    }
+  }
+  setMapMetric = (e) => this.setState({ mapMetric: e.target.value }, () => this.postMapInit());
+  toggleSidebar = () => this.setState(s => ({ sidebarCollapsed: !s.sidebarCollapsed }));
+
+  handleLogin = (e) => {
+    e.preventDefault();
+    const users = window.BHR_USERS || [];
+    const enteredUser = (this.state.email || '').trim().toLowerCase();
+    const match = users.find(u => u.username.toLowerCase() === enteredUser && u.password === this.state.password);
+    if (!match) {
+      this.setState({ loginError: 'Usuario o contraseña incorrectos.' });
+      return;
+    }
+    const countries = window.BHR_COUNTRIES || [];
+    const top = [...countries].sort((a, b) => b.overall - a.overall)[0];
+    this.setState(s => ({ loggedIn: true, loginError: '', view: 'profile', selectedIso3: s.selectedIso3 || (top ? top.iso3 : null) }));
+  };
+  handleLogout = () => { this.setState({ loggedIn: false, email: '', password: '', loginError: '' }); };
+  setEmail = (e) => this.setState({ email: e.target.value });
+  setPassword = (e) => this.setState({ password: e.target.value });
+
+  goOverview = () => this.setState({ view: 'overview', sidebarCollapsed: true });
+  goRanking = () => this.setState({ view: 'ranking', sidebarCollapsed: true });
+  goIndicators = () => this.setState({ view: 'indicators', sidebarCollapsed: true });
+  goHeatmap = () => this.setState({ view: 'heatmap', sidebarCollapsed: true });
+  goProfile = () => this.setState({ view: 'profile', sidebarCollapsed: true });
+  goCompare = () => this.setState({ view: 'compare', sidebarCollapsed: true });
+  goRegional = () => this.setState({ view: 'regional', sidebarCollapsed: true });
+  closeSidebar = () => this.setState({ sidebarCollapsed: true });
+  setBoxVariable = (e) => this.setState({ boxVariable: e.target.value });
+  toggleTopRiskSort = () => this.setState(s => ({ topRiskSortDir: s.topRiskSortDir === 'asc' ? 'desc' : 'asc' }));
+  toggleIndAvgDir = () => this.setState(s => ({ indAvgSortDir: s.indAvgSortDir === 'asc' ? 'desc' : 'asc' }));
+  toggleIndAvgKey = () => this.setState(s => ({ indAvgSortKey: s.indAvgSortKey === 'name' ? 'value' : 'name' }));
+  setParetoMetric = (e) => this.setState({ paretoMetric: e.target.value });
+  setScatterX = (e) => this.setState({ scatterX: +e.target.value });
+  setScatterY = (e) => this.setState({ scatterY: +e.target.value });
+  setCompareModeRegion = () => this.setState({ compareMode: 'region' });
+  setCompareModeCountries = () => this.setState({ compareMode: 'countries' });
+  addCompareCountry = (e) => {
+    const iso3 = e.target.value;
+    if (!iso3) return;
+    this.setState(s => s.compareCountries.includes(iso3) ? s : { compareCountries: [...s.compareCountries, iso3] });
+  };
+  clearCompareCountries = () => this.setState({ compareCountries: [] });
+  selectIndicator = (i) => this.setState({ selectedIndicator: i });
+  toggleTheme = () => this.setState(s => ({ theme: s.theme === 'light' ? 'dark' : 'light' }));
+  exportExcel = () => {
+    const countries = window.BHR_COUNTRIES || [];
+    const names = window.BHR_INDICATOR_NAMES || [];
+    const rows = countries.map(c => {
+      const row = { Country: titleCase(c.name), ISO3: c.iso3, Region: titleCase(c.region), Market: c.market ? 'Yes' : 'No', Overall: c.overall };
+      names.forEach((n, i) => { row[n] = c.indicators[i]; });
+      row['Red flags'] = c.redFlags.length;
+      return row;
+    });
+    if (window.XLSX) {
+      const ws = window.XLSX.utils.json_to_sheet(rows);
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, 'BHR Country Risk 2026');
+      window.XLSX.writeFile(wb, 'bhr-country-risk-compass-2026.xlsx');
+    }
+  };
+
+  setSearchQuery = (e) => this.setState({ searchQuery: e.target.value });
+  selectCountry = (iso3, view) => this.setState({ selectedIso3: iso3, view: view || 'profile', searchQuery: '' });
+  setProfileCountry = (e) => this.setState({ selectedIso3: e.target.value });
+  setProfileRegionFilter = (e) => this.setState({ profileRegionFilter: e.target.value });
+
+  setRegionFilter = (e) => this.setState({ regionFilter: e.target.value });
+  toggleMarketsOnly = () => this.setState(s => ({ marketsOnly: !s.marketsOnly }));
+  sortByName = () => this.setState(s => ({ sortKey: 'name', sortDir: s.sortKey === 'name' && s.sortDir === 'asc' ? 'desc' : 'asc' }));
+  sortByOverall = () => this.setState(s => ({ sortKey: 'overall', sortDir: s.sortKey === 'overall' && s.sortDir === 'desc' ? 'asc' : 'desc' }));
+
+  setCompareA = (e) => this.setState({ compareA: e.target.value });
+  setCompareB = (e) => this.setState({ compareB: e.target.value });
+
+  renderVals() {
+    const s = this.state;
+    const countries = window.BHR_COUNTRIES || [];
+    const indicatorNames = window.BHR_INDICATOR_NAMES || [];
+    const T = s.theme === 'light' ? LIGHT_THEME : DARK_THEME;
+
+    const indicatorHighRiskThresholds = indicatorNames.map((_, idx) => {
+      const vals = countries.map(c => c.indicators[idx]).sort((a, b) => b - a);
+      const cut = Math.max(1, Math.round(0.2 * vals.length));
+      return vals[cut - 1];
+    });
+    const isHighRisk = (idx, value) => value >= indicatorHighRiskThresholds[idx];
+    const themeLabel = s.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+
+    const totalCountries = countries.length;
+    const marketsCount = countries.filter(c => c.market).length;
+    const avgOverall = totalCountries ? (countries.reduce((a, c) => a + c.overall, 0) / totalCountries).toFixed(2) : '0.00';
+    const criticalThreshold = this.props.criticalThreshold ?? 8;
+    const accent = this.props.accentColor || '#3ddad3';
+    const criticalCount = countries.filter(c => c.overall >= criticalThreshold).length;
+
+    const topRiskDir = s.topRiskSortDir === 'asc' ? 1 : -1;
+    const topRisk = [...countries].sort((a, b) => (a.overall - b.overall) * topRiskDir).slice(0, 10).map((c, i) => ({
+      rank: i + 1, name: titleCase(c.name), overall: c.overall.toFixed(2),
+      bg: riskBg(c.overall), color: riskColor(c.overall),
+      select: () => this.selectCountry(c.iso3, 'profile'),
+    }));
+    const topRiskHeading = s.topRiskSortDir === 'asc' ? 'Lowest-risk countries' : 'Highest-risk countries';
+    const topRiskSortLabel = s.topRiskSortDir === 'asc' ? '▲ Lowest first' : '▼ Highest first';
+
+    const query = s.searchQuery.trim().toLowerCase();
+    const searchResults = query ? countries.filter(c => c.name.toLowerCase().includes(query)).slice(0, 6).map(c => ({
+      name: titleCase(c.name), overall: c.overall.toFixed(2), color: riskColor(c.overall),
+      select: () => this.selectCountry(c.iso3, 'profile'),
+    })) : [];
+
+    const regionOptions = [...new Set(countries.map(c => c.region))].sort().map(r => titleCase(r));
+    const regionRaw = s.regionFilter === 'ALL' ? null : s.regionFilter;
+
+    let filtered = countries.filter(c => {
+      if (regionRaw && titleCase(c.region) !== regionRaw) return false;
+      if (s.marketsOnly && !c.market) return false;
+      return true;
+    });
+    filtered.sort((a, b) => {
+      let av = s.sortKey === 'name' ? a.name : a.overall;
+      let bv = s.sortKey === 'name' ? b.name : b.overall;
+      if (av < bv) return s.sortDir === 'asc' ? -1 : 1;
+      if (av > bv) return s.sortDir === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    const rankingRows = filtered.map((c, i) => ({
+      rank: i + 1, name: titleCase(c.name), regionLabel: titleCase(c.region),
+      marketLabel: c.market ? 'Yes' : '—',
+      marketBg: c.market ? 'rgba(61,218,211,0.15)' : 'transparent',
+      marketColor: c.market ? '#3ddad3' : '#5c6989',
+      flagLabel: c.redFlags.length ? c.redFlags.length + ' flagged' : 'None',
+      flagColor: c.redFlags.length ? '#d66e6e' : '#5c6989',
+      overall: c.overall.toFixed(2), bg: riskBg(c.overall), color: riskColor(c.overall),
+      select: () => this.selectCountry(c.iso3, 'profile'),
+    }));
+
+    const heatmapRows = filtered.map(c => ({
+      iso3: c.iso3, name: titleCase(c.name), overall: c.overall.toFixed(2), overallColor: riskColor(c.overall),
+      select: () => this.selectCountry(c.iso3, 'profile'),
+      cells: c.indicators.map((v, i) => {
+        const flagged = c.redFlags.includes(i);
+        const high = !flagged && isHighRisk(i, v);
+        return {
+          title: indicatorNames[i] + ': ' + v.toFixed(2) + (flagged ? ' — Red flag' : high ? ' — High risk (top 20%)' : ''),
+          bg: riskColor(v), badge: flagged ? '🚩' : (high ? '⚠️' : ''),
+        };
+      }),
+    }));
+    const heatmapCount = heatmapRows.length;
+
+    const sel = s.selectedIso3 ? countries.find(c => c.iso3 === s.selectedIso3) : null;
+    let selIndicatorRows = [], selFlagChips = [], selHighRiskCount = 0;
+    if (sel) {
+      selIndicatorRows = sel.indicators.map((v, i) => {
+        const flagged = sel.redFlags.includes(i);
+        const highRisk = !flagged && isHighRisk(i, v);
+        if (highRisk) selHighRiskCount++;
+        return {
+          name: indicatorNames[i], value: v.toFixed(2), width: Math.min(100, (v / 10) * 100) + '%',
+          barColor: riskColor(v), labelColor: flagged ? '#e08a8a' : (highRisk ? '#d4b24a' : '#c7d0e6'),
+          badge: flagged ? '🚩' : (highRisk ? '⚠️' : ''),
+        };
+      });
+      selFlagChips = sel.redFlags.map(i => ({ label: indicatorNames[i] }));
+    }
+
+    const buckets = [
+      { label: 'Low risk', min: 0, max: 3, color: '#2ea078' },
+      { label: 'Moderate risk', min: 3, max: 5, color: '#d4b24a' },
+      { label: 'High risk', min: 5, max: 7.5, color: '#d66e3f' },
+      { label: 'Critical risk', min: 7.5, max: 100, color: '#c43a3a' },
+    ];
+    const bucketCounts = buckets.map(b => countries.filter(c => c.overall >= b.min && c.overall < b.max).length);
+    const maxBucket = Math.max(...bucketCounts, 1);
+    const riskDistribution = buckets.map((b, i) => ({
+      label: b.label, color: b.color, count: bucketCounts[i],
+      width: Math.round((bucketCounts[i] / maxBucket) * 100) + '%',
+    }));
+
+    const indAvgSortMul = s.indAvgSortDir === 'asc' ? 1 : -1;
+    const indAvgSortFn = s.indAvgSortKey === 'name'
+      ? (a, b) => a.name.localeCompare(b.name) * indAvgSortMul
+      : (a, b) => (a.avg - b.avg) * indAvgSortMul;
+    const indicatorAverages = indicatorNames.map((name, i) => {
+      const avg = countries.reduce((a, c) => a + c.indicators[i], 0) / (countries.length || 1);
+      return { name, value: avg.toFixed(2), avg };
+    }).sort(indAvgSortFn).map(ia => ({
+      name: ia.name, value: ia.value, color: riskColor(ia.avg),
+      width: Math.min(100, (ia.avg / 10) * 100) + '%',
+    }));
+    const indAvgSortLabel = (s.indAvgSortKey === 'name' ? 'A–Z' : 'Value') + ' ' + (s.indAvgSortDir === 'asc' ? '▲' : '▼');
+
+    const paretoMetricOptions = [
+      { value: 'redFlags', label: 'Countries with a red flag' },
+      { value: 'highRisk', label: 'Countries in top-20% risk band' },
+      { value: 'avgScore', label: 'Average score' },
+    ];
+    const paretoMetric = s.paretoMetric;
+    const paretoRaw = indicatorNames.map((name, i) => {
+      let value;
+      if (paretoMetric === 'highRisk') value = countries.filter(c => !c.redFlags.includes(i) && isHighRisk(i, c.indicators[i])).length;
+      else if (paretoMetric === 'avgScore') value = countries.reduce((a, c) => a + c.indicators[i], 0) / (countries.length || 1);
+      else value = countries.filter(c => c.redFlags.includes(i)).length;
+      return { name, value };
+    }).sort((a, b) => b.value - a.value);
+    const paretoTotal = paretoRaw.reduce((a, p) => a + p.value, 0) || 1;
+    const paretoMax = Math.max(...paretoRaw.map(p => p.value), 1);
+    let paretoCum = 0;
+    let paretoVitalFewCount = 0;
+    let paretoCrossed80 = false;
+    const paretoData = paretoRaw.map(p => {
+      paretoCum += p.value;
+      const cumPct = (paretoCum / paretoTotal) * 100;
+      if (!paretoCrossed80) paretoVitalFewCount++;
+      if (cumPct >= 80) paretoCrossed80 = true;
+      return {
+        name: p.name,
+        shortLabel: p.name.length > 14 ? p.name.slice(0, 13) + '…' : p.name,
+        value: paretoMetric === 'avgScore' ? p.value.toFixed(2) : p.value,
+        barHeightPct: Math.max(2, (p.value / paretoMax) * 100),
+        cumPct: cumPct.toFixed(0),
+        cumLinePct: (100 - cumPct).toFixed(1),
+        color: paretoMetric === 'avgScore' ? riskColor(p.value) : (cumPct <= 80 ? '#c43a3a' : '#5c6989'),
+        tooltip: `${p.name}\n${paretoMetric === 'avgScore' ? 'Average score' : 'Countries'}: ${paretoMetric === 'avgScore' ? p.value.toFixed(2) : p.value}\nCumulative: ${cumPct.toFixed(1)}%`,
+      };
+    });
+    const paretoUnit = paretoMetric === 'avgScore' ? 'average score' : 'countries';
+    const paretoExplain = paretoMetric === 'avgScore'
+      ? "Indicators ranked by average global score, with a cumulative-share line showing how concentrated overall risk is across the 16 areas."
+      : "Indicators ranked by how many countries they affect, with a cumulative-share line — the classic 80/20 view of where red-flag exposure concentrates.";
+    const paretoConclusion = `The top ${paretoVitalFewCount} of 16 indicators account for ${paretoData[paretoVitalFewCount - 1] ? paretoData[paretoVitalFewCount - 1].cumPct : '100'}% of the total ${paretoUnit === 'countries' ? (paretoMetric === 'highRisk' ? 'high-risk flags' : 'red flags') : paretoUnit} — prioritising these would address most of the exposure.`;
+
+    const si = s.selectedIndicator;
+    const indicatorList = indicatorNames.map((name, i) => ({
+      name, bg: i === si ? T.hover : 'transparent', color: i === si ? '#3ddad3' : '#c7d0e6',
+      select: () => this.selectIndicator(i),
+    }));
+    const indVals = countries.map(c => ({ c, v: c.indicators[si] }));
+    const indAvgNum = indVals.reduce((a, x) => a + x.v, 0) / (indVals.length || 1);
+    const indMax = [...indVals].sort((a, b) => b.v - a.v)[0];
+    const indTopCountries = [...indVals].sort((a, b) => b.v - a.v).slice(0, 12).map(x => ({
+      name: titleCase(x.c.name), value: x.v.toFixed(2), color: riskColor(x.v), width: Math.min(100, (x.v / 10) * 100) + '%',
+    }));
+    const regionGroups = {};
+    indVals.forEach(x => { const r = titleCase(x.c.region); (regionGroups[r] = regionGroups[r] || []).push(x.v); });
+    const indRegionAvg = Object.keys(regionGroups).map(r => {
+      const avg = regionGroups[r].reduce((a, v) => a + v, 0) / regionGroups[r].length;
+      return { name: r, avg };
+    }).sort((a, b) => b.avg - a.avg).map(r => ({
+      name: r.name, value: r.avg.toFixed(2), color: riskColor(r.avg), width: Math.min(100, (r.avg / 10) * 100) + '%',
+    }));
+    const indBuckets = [
+      { label: 'Low risk', min: 0, max: 3, color: '#2ea078' },
+      { label: 'Moderate risk', min: 3, max: 5, color: '#d4b24a' },
+      { label: 'High risk', min: 5, max: 7.5, color: '#d66e3f' },
+      { label: 'Critical risk', min: 7.5, max: 100, color: '#c43a3a' },
+    ];
+    const indBucketCounts = indBuckets.map(b => indVals.filter(x => x.v >= b.min && x.v < b.max).length);
+    const maxIndBucket = Math.max(...indBucketCounts, 1);
+    const indDistribution = indBuckets.map((b, i) => ({
+      label: b.label, color: b.color, count: indBucketCounts[i], width: Math.round((indBucketCounts[i] / maxIndBucket) * 100) + '%',
+    }));
+    const indFlaggedCount = countries.filter(c => c.redFlags.includes(si)).length;
+
+    const outlierRaw = countries.map(c => ({
+      name: titleCase(c.name), diff: c.indicators[si] - c.overall,
+      value: c.indicators[si].toFixed(2), overall: c.overall.toFixed(2),
+    }));
+    const outlierSpikes = [...outlierRaw].sort((a, b) => b.diff - a.diff).slice(0, 5);
+    const outlierReliefs = [...outlierRaw].sort((a, b) => a.diff - b.diff).slice(0, 5);
+    const outlierConclusion = outlierSpikes[0]
+      ? `${outlierSpikes[0].name}'s "${indicatorNames[si]}" score is ${outlierSpikes[0].diff.toFixed(2)} points worse than its own overall profile — the single biggest spike.`
+      : '';
+
+    const indicatorOptions = indicatorNames.map((name, i) => ({ idx: i, name }));
+    const scatterXIdx = Math.min(indicatorNames.length - 1, s.scatterX);
+    const scatterYIdx = Math.min(indicatorNames.length - 1, s.scatterY);
+    const scatterXName = indicatorNames[scatterXIdx];
+    const scatterYName = indicatorNames[scatterYIdx];
+    const scatterPoints = countries.map(c => ({
+      cx: 40 + (c.indicators[scatterXIdx] / 10) * 270,
+      cy: 290 - (c.indicators[scatterYIdx] / 10) * 280,
+      color: c.market ? '#3ddad3' : '#5c6989',
+      tooltip: `${titleCase(c.name)}\n${scatterXName}: ${c.indicators[scatterXIdx].toFixed(2)}\n${scatterYName}: ${c.indicators[scatterYIdx].toFixed(2)}`,
+    }));
+    const scatterXs = countries.map(c => c.indicators[scatterXIdx]);
+    const scatterYs = countries.map(c => c.indicators[scatterYIdx]);
+    const scatterN = scatterXs.length;
+    const scatterMeanX = scatterXs.reduce((a, v) => a + v, 0) / (scatterN || 1);
+    const scatterMeanY = scatterYs.reduce((a, v) => a + v, 0) / (scatterN || 1);
+    let scatterNum = 0, scatterDenX = 0, scatterDenY = 0;
+    for (let i = 0; i < scatterN; i++) {
+      const dx = scatterXs[i] - scatterMeanX, dy = scatterYs[i] - scatterMeanY;
+      scatterNum += dx * dy; scatterDenX += dx * dx; scatterDenY += dy * dy;
+    }
+    const scatterR = scatterNum / (Math.sqrt(scatterDenX * scatterDenY) || 1);
+    const scatterStrength = Math.abs(scatterR) >= 0.7 ? 'strong' : Math.abs(scatterR) >= 0.4 ? 'moderate' : Math.abs(scatterR) >= 0.2 ? 'weak' : 'negligible';
+    const scatterDir = scatterR >= 0 ? 'positive' : 'negative';
+    const scatterConclusion = `Pearson r = ${scatterR.toFixed(2)} — a ${scatterStrength} ${scatterDir} correlation between "${scatterXName}" and "${scatterYName}".`;
+
+    const topCountry = [...countries].sort((a, b) => b.overall - a.overall)[0];
+    const regionAvgAll = {};
+    countries.forEach(c => { (regionAvgAll[c.region] = regionAvgAll[c.region] || []).push(c.overall); });
+    let worstRegion = null;
+    Object.keys(regionAvgAll).forEach(r => {
+      const avg = regionAvgAll[r].reduce((a, v) => a + v, 0) / regionAvgAll[r].length;
+      if (!worstRegion || avg > worstRegion.avg) worstRegion = { region: titleCase(r), avg };
+    });
+
+    const mapMetricOptions = [{ value: 'overall', label: 'Overall risk score' }].concat(indicatorNames.map((n, i) => ({ value: String(i), label: n })));
+    const mapMetricLabel = s.mapMetric === 'overall' ? 'overall risk' : indicatorNames[+s.mapMetric].toLowerCase();
+    const mapExplain = `Each country is shaded by its ${mapMetricLabel} score (0 = low, 10 = critical). Hover a country for its score; click to open its full profile.`;
+    const mapConclusion = `${criticalCount} of ${totalCountries} countries sit in the critical band, concentrated most heavily in ${worstRegion ? worstRegion.region : 'Sub-Saharan Africa'}.`;
+
+    const topRiskExplain = s.topRiskSortDir === 'asc'
+      ? "The ten countries with the lowest overall risk score, across all regions and markets."
+      : "The ten countries with the highest overall risk score, across all regions and markets.";
+    const topRiskConclusion = topCountry ? `${titleCase(topCountry.name)} carries the highest overall exposure (${topCountry.overall.toFixed(2)}/10) in the current dataset.` : '';
+
+    const distExplain = "Number of countries falling into each overall risk band.";
+    const dominantBucketIdx = bucketCounts.indexOf(Math.max(...bucketCounts));
+    const distConclusion = `Most countries (${bucketCounts[dominantBucketIdx]}) fall in the "${buckets[dominantBucketIdx].label}" band.`;
+
+    const avgIndExplain = "Average score of each indicator across all 194 countries, ranked from highest to lowest global exposure.";
+    const avgIndConclusion = `"${indicatorAverages[0].name}" is the highest-risk indicator worldwide on average (${indicatorAverages[0].value}), while "${indicatorAverages[indicatorAverages.length - 1].name}" is comparatively contained (${indicatorAverages[indicatorAverages.length - 1].value}).`;
+
+    const indTopExplain = `The 12 countries with the highest exposure on "${indicatorNames[si]}".`;
+    const indTopConclusion = indMax ? `${titleCase(indMax.c.name)} shows the highest exposure on this indicator (${indMax.v.toFixed(2)}/10).` : '';
+
+    const indRegionExplain = `Average score on "${indicatorNames[si]}" by world region.`;
+    const indRegionConclusion = indRegionAvg.length ? `${indRegionAvg[0].name} has the highest regional average (${indRegionAvg[0].value}), versus ${indRegionAvg[indRegionAvg.length - 1].name} at ${indRegionAvg[indRegionAvg.length - 1].value}.` : '';
+
+    const indDistExplain = `Distribution of countries by risk band for "${indicatorNames[si]}".`;
+    const indDominantIdx = indBucketCounts.indexOf(Math.max(...indBucketCounts));
+    const indDistConclusion = `${indBucketCounts[indDominantIdx]} countries fall in the "${indBuckets[indDominantIdx].label}" band for this indicator.`;
+
+    const radarRings = RADAR_RING_FRACS.map(f => +(RADAR_R * f).toFixed(1));
+    const radarAxesList = radarAxes();
+    const radarTickList = radarTicks();
+    let selRadarPoints = '';
+    const radarExplain = "A radar chart plots all 16 indicators as spokes from the centre (0, low risk) to the edge (10, critical risk), so the overall shape shows at a glance where a country's exposure is concentrated.";
+    let radarConclusion = '';
+    const profileBarExplain = "The same 16 indicators as ranked bars — useful for reading exact scores and spotting red-flagged indicators (highlighted in red).";
+    let profileBarConclusion = '';
+    if (sel) {
+      selRadarPoints = radarPointsStr(sel.indicators);
+      const maxIdx = sel.indicators.reduce((m, v, i) => v > sel.indicators[m] ? i : m, 0);
+      const minIdx = sel.indicators.reduce((m, v, i) => v < sel.indicators[m] ? i : m, 0);
+      radarConclusion = `${titleCase(sel.name)}'s weakest area is "${indicatorNames[maxIdx]}" (${sel.indicators[maxIdx].toFixed(2)}), while "${indicatorNames[minIdx]}" is its most contained indicator (${sel.indicators[minIdx].toFixed(2)}).`;
+      profileBarConclusion = sel.redFlags.length ? `${sel.redFlags.length} indicator(s) breach the red-flag threshold for ${titleCase(sel.name)}.` : `No indicators breach the red-flag threshold for ${titleCase(sel.name)}.`;
+    }
+
+    const compareExplain = "Mirrored bars compare the two selected countries across all 16 indicators — the longer bar means higher risk.";
+    let compareConclusion = '';
+
+    const rankingExplain = "Sortable, filterable list of all countries with their overall score, all 16 indicator scores and red-flag count. Export the current dataset to Excel for offline analysis.";
+    const fullTableRows = filtered.map(c => ({
+      name: titleCase(c.name), iso3: c.iso3, regionLabel: titleCase(c.region),
+      overall: c.overall.toFixed(2), overallColor: riskColor(c.overall),
+      cells: c.indicators.map((v, i) => {
+        const flagged = c.redFlags.includes(i);
+        const high = !flagged && isHighRisk(i, v);
+        return { value: v.toFixed(2) + (flagged ? ' 🚩' : high ? ' ⚠️' : ''), color: riskColor(v), flagged };
+      }),
+    }));
+
+    const boxVarOptions = [{ value: 'overall', label: 'Overall score' }].concat(indicatorNames.map((n, i) => ({ value: String(i), label: n })));
+    const boxVarLabel = s.boxVariable === 'overall' ? 'Overall score' : indicatorNames[+s.boxVariable];
+    const regionValueGroups = {};
+    countries.forEach(c => {
+      const v = s.boxVariable === 'overall' ? c.overall : c.indicators[+s.boxVariable];
+      (regionValueGroups[c.region] = regionValueGroups[c.region] || []).push(v);
+    });
+    const boxDataRaw = Object.keys(regionValueGroups).map(r => {
+      const arr = [...regionValueGroups[r]].sort((a, b) => a - b);
+      const n = arr.length;
+      const min = arr[0], max = arr[arr.length - 1];
+      const q1 = quartile(arr, 0.25), median = quartile(arr, 0.5), q3 = quartile(arr, 0.75);
+      const mean = arr.reduce((a, v) => a + v, 0) / n;
+      const variance = arr.reduce((a, v) => a + Math.pow(v - mean, 2), 0) / n;
+      const stdDev = Math.sqrt(variance);
+      return { region: titleCase(r), min, max, q1, median, q3, mean, variance, stdDev, n };
+    }).sort((a, b) => b.median - a.median);
+    const boxData = boxDataRaw.map(b => ({
+      region: b.region,
+      minPct: (b.min / 10) * 100, maxPct: (b.max / 10) * 100,
+      q1Pct: (b.q1 / 10) * 100, q3Pct: (b.q3 / 10) * 100, medianPct: (b.median / 10) * 100,
+      medianVal: b.median.toFixed(2), color: riskColor(b.median),
+      tooltip: `${b.region} (n=${b.n})\nMean: ${b.mean.toFixed(2)}\nMedian: ${b.median.toFixed(2)}\nStd dev: ${b.stdDev.toFixed(2)}\nVariance: ${b.variance.toFixed(2)}\nQ1: ${b.q1.toFixed(2)} · Q3: ${b.q3.toFixed(2)}\nMin: ${b.min.toFixed(2)} · Max: ${b.max.toFixed(2)}`,
+      statsRow: {
+        region: b.region, n: b.n, mean: b.mean.toFixed(2), median: b.median.toFixed(2),
+        stdDev: b.stdDev.toFixed(2), variance: b.variance.toFixed(2),
+        min: b.min.toFixed(2), max: b.max.toFixed(2), color: riskColor(b.median),
+      },
+    }));
+    const boxStatsRows = boxData.map(b => b.statsRow);
+
+    const isCompareModeCountries = s.compareMode === 'countries';
+    const isCompareModeRegion = !isCompareModeCountries;
+    const compareCountryObjs = s.compareCountries.map(iso3 => countries.find(c => c.iso3 === iso3)).filter(Boolean);
+    const compareCountryChips = compareCountryObjs.map(c => ({
+      name: titleCase(c.name),
+      remove: () => this.setState(s2 => ({ compareCountries: s2.compareCountries.filter(x => x !== c.iso3) })),
+    }));
+    let countryBoxData = [];
+    if (compareCountryObjs.length) {
+      const raw = compareCountryObjs.map(c => {
+        const arr = [...c.indicators].sort((a, b) => a - b);
+        const n = arr.length;
+        const min = arr[0], max = arr[n - 1];
+        const q1 = quartile(arr, 0.25), median = quartile(arr, 0.5), q3 = quartile(arr, 0.75);
+        const mean = arr.reduce((a, v) => a + v, 0) / n;
+        const variance = arr.reduce((a, v) => a + Math.pow(v - mean, 2), 0) / n;
+        const stdDev = Math.sqrt(variance);
+        return { region: titleCase(c.name), min, max, q1, median, q3, mean, variance, stdDev, n };
+      }).sort((a, b) => b.median - a.median);
+      countryBoxData = raw.map(b => ({
+        region: b.region,
+        minPct: (b.min / 10) * 100, maxPct: (b.max / 10) * 100,
+        q1Pct: (b.q1 / 10) * 100, q3Pct: (b.q3 / 10) * 100, medianPct: (b.median / 10) * 100,
+        medianVal: b.median.toFixed(2), color: riskColor(b.median),
+        tooltip: `${b.region} (16 indicators)\nMean: ${b.mean.toFixed(2)}\nMedian: ${b.median.toFixed(2)}\nStd dev: ${b.stdDev.toFixed(2)}\nVariance: ${b.variance.toFixed(2)}\nQ1: ${b.q1.toFixed(2)} · Q3: ${b.q3.toFixed(2)}\nMin: ${b.min.toFixed(2)} · Max: ${b.max.toFixed(2)}`,
+        statsRow: {
+          region: b.region, n: b.n, mean: b.mean.toFixed(2), median: b.median.toFixed(2),
+          stdDev: b.stdDev.toFixed(2), variance: b.variance.toFixed(2),
+          min: b.min.toFixed(2), max: b.max.toFixed(2), color: riskColor(b.median),
+        },
+      }));
+    }
+    const activeBoxData = isCompareModeCountries ? countryBoxData : boxData;
+    const activeBoxStatsRows = activeBoxData.map(b => b.statsRow);
+    const boxGroupLabel = isCompareModeCountries ? 'Country' : 'Region';
+    const boxChartHeading = isCompareModeCountries ? 'Box-and-whisker — spread across 16 indicators by selected country' : `Box-and-whisker — ${boxVarLabel} by region`;
+    const boxStatsHeading = `Basic statistics by ${boxGroupLabel.toLowerCase()}`;
+    const boxExplain = isCompareModeCountries
+      ? "Each box-and-whisker summarises how spread out a single country's 16 indicator scores are: the box spans the middle 50% of indicators (Q1–Q3), the line marks the median, and the whiskers reach the min/max."
+      : "Each box-and-whisker summarises the spread of scores within a region: the box spans the middle 50% of countries (Q1–Q3), the line marks the median, and the whiskers reach the min/max.";
+    const boxConclusion = activeBoxData.length ? `${activeBoxData[0].region} has the highest median (${activeBoxData[0].medianVal}), while ${activeBoxData[activeBoxData.length - 1].region} has the lowest (${activeBoxData[activeBoxData.length - 1].medianVal}).` : (isCompareModeCountries ? 'Select at least one country above to compare.' : '');
+
+    const topFlagged = [...countries].sort((a, b) => b.redFlags.length - a.redFlags.length).slice(0, 10).map((c, i) => ({
+      rank: i + 1, name: titleCase(c.name), count: c.redFlags.length,
+      width: Math.min(100, (c.redFlags.length / 16) * 100) + '%',
+      select: () => this.selectCountry(c.iso3, 'profile'),
+    }));
+    const topFlaggedExplain = "Countries ranked by how many of the 16 indicators breach the red-flag threshold.";
+    const topFlaggedConclusion = topFlagged.length ? `${topFlagged[0].name} breaches ${topFlagged[0].count} of 16 indicators — the most of any country.` : '';
+
+    const marketAvg = marketsCount ? countries.filter(c => c.market).reduce((a, c) => a + c.overall, 0) / marketsCount : 0;
+    const nonMarketCount = totalCountries - marketsCount;
+    const nonMarketAvg = nonMarketCount ? countries.filter(c => !c.market).reduce((a, c) => a + c.overall, 0) / nonMarketCount : 0;
+    const marketCompare = [
+      { label: 'Operating markets', value: marketAvg.toFixed(2), width: Math.min(100, (marketAvg / 10) * 100) + '%', color: riskColor(marketAvg) },
+      { label: 'Rest of world', value: nonMarketAvg.toFixed(2), width: Math.min(100, (nonMarketAvg / 10) * 100) + '%', color: riskColor(nonMarketAvg) },
+    ];
+    const marketCompareExplain = "Average overall risk score inside the company's operating markets versus the rest of the world.";
+    const marketCompareConclusion = marketAvg > nonMarketAvg
+      ? `Operating markets average ${marketAvg.toFixed(2)}, ${(marketAvg - nonMarketAvg).toFixed(2)} points higher risk than the rest of the world.`
+      : `Operating markets average ${marketAvg.toFixed(2)}, ${(nonMarketAvg - marketAvg).toFixed(2)} points lower risk than the rest of the world.`;
+
+    const marketCountriesArr = countries.filter(c => c.market);
+    const restCountriesArr = countries.filter(c => !c.market);
+    const marketGapRaw = indicatorNames.map((name, i) => {
+      const mAvg = marketCountriesArr.length ? marketCountriesArr.reduce((a, c) => a + c.indicators[i], 0) / marketCountriesArr.length : 0;
+      const rAvg = restCountriesArr.length ? restCountriesArr.reduce((a, c) => a + c.indicators[i], 0) / restCountriesArr.length : 0;
+      return { name, mAvg, rAvg, gap: mAvg - rAvg };
+    });
+    const maxAbsGap = Math.max(...marketGapRaw.map(g => Math.abs(g.gap)), 0.01);
+    const marketGapRows = [...marketGapRaw].sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap)).map(g => {
+      const pct = (Math.abs(g.gap) / maxAbsGap) * 50;
+      return {
+        name: g.name,
+        barLeft: (g.gap >= 0 ? 50 : 50 - pct) + '%',
+        barWidth: pct + '%',
+        color: g.gap >= 0 ? '#c43a3a' : '#2ea078',
+        gapLabel: (g.gap >= 0 ? '+' : '') + g.gap.toFixed(2),
+      };
+    });
+    const marketGapExplain = "For each of the 16 indicators, the gap between the average score in operating markets and the rest of the world. Positive (red) means markets score worse on that indicator; negative (green) means markets score better.";
+    const biggestGap = [...marketGapRaw].sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))[0];
+    const marketGapConclusion = biggestGap ? `"${biggestGap.name}" shows the widest gap: operating markets ${biggestGap.gap >= 0 ? 'score worse' : 'score better'} by ${Math.abs(biggestGap.gap).toFixed(2)} points.` : '';
+
+    const allCountryOptions = [...countries].sort((a, b) => a.name.localeCompare(b.name)).map(c => ({ iso3: c.iso3, name: titleCase(c.name), region: titleCase(c.region) }));
+    const profileRegionRaw = s.profileRegionFilter === 'ALL' ? null : s.profileRegionFilter;
+    const profileCountryOptions = profileRegionRaw ? allCountryOptions.filter(o => o.region === profileRegionRaw) : allCountryOptions;
+    const addCompareCountryOptions = allCountryOptions.filter(o => !s.compareCountries.includes(o.iso3));
+    const cA = countries.find(c => c.iso3 === s.compareA);
+    const cB = countries.find(c => c.iso3 === s.compareB);
+    const compareRows = indicatorNames.map((name, i) => {
+      const va = cA ? cA.indicators[i] : 0;
+      const vb = cB ? cB.indicators[i] : 0;
+      return {
+        name,
+        valueA: va.toFixed(1), valueB: vb.toFixed(1),
+        widthA: Math.min(100, (va / 10) * 100) + '%', widthB: Math.min(100, (vb / 10) * 100) + '%',
+        colorA: riskColor(va), colorB: riskColor(vb),
+      };
+    });
+    let cmpARadarPoints = '', cmpBRadarPoints = '', topGaps = [], gapConclusion = '';
+    if (cA && cB) {
+      let maxGapIdx = 0, maxGap = -1;
+      indicatorNames.forEach((n, i) => { const g = Math.abs(cA.indicators[i] - cB.indicators[i]); if (g > maxGap) { maxGap = g; maxGapIdx = i; } });
+      compareConclusion = `The largest gap between ${titleCase(cA.name)} and ${titleCase(cB.name)} is on "${indicatorNames[maxGapIdx]}" (${Math.abs(cA.indicators[maxGapIdx] - cB.indicators[maxGapIdx]).toFixed(2)} points).`;
+      cmpARadarPoints = radarPointsStr(cA.indicators);
+      cmpBRadarPoints = radarPointsStr(cB.indicators);
+      const gaps = indicatorNames.map((n, i) => ({ name: n, gap: Math.abs(cA.indicators[i] - cB.indicators[i]) }))
+        .sort((a, b) => b.gap - a.gap).slice(0, 6);
+      const maxGapVal = gaps[0] ? gaps[0].gap : 1;
+      topGaps = gaps.map(g => ({ name: g.name, value: g.gap.toFixed(2), width: Math.min(100, (g.gap / (maxGapVal || 1)) * 100) + '%' }));
+      gapConclusion = `On average the two countries differ by ${(gaps.reduce((a, g) => a + g.gap, 0) / gaps.length).toFixed(2)} points across their most divergent indicators.`;
+    }
+    const allOveralls = countries.map(c => c.overall).sort((a, b) => a - b);
+    const percentileOf = (v) => allOveralls.length ? Math.round((allOveralls.filter(x => x <= v).length / allOveralls.length) * 100) : 0;
+    const cmpAPercentile = cA ? percentileOf(cA.overall) : 0;
+    const cmpBPercentile = cB ? percentileOf(cB.overall) : 0;
+
+    return {
+      showLogin: !s.loggedIn,
+      email: s.email, password: s.password, handleLogin: this.handleLogin, loginError: s.loginError,
+      setEmail: this.setEmail, setPassword: this.setPassword,
+      handleLogout: this.handleLogout,
+      userInitials: (s.email || 'U').charAt(0).toUpperCase(),
+
+      isOverview: s.view === 'overview', isRanking: s.view === 'ranking', isIndicators: s.view === 'indicators',
+      isProfile: s.view === 'profile', isCompare: s.view === 'compare', isHeatmap: s.view === 'heatmap',
+      viewTitle: s.view === 'overview' ? 'Overview' : s.view === 'ranking' ? 'Data table' : s.view === 'indicators' ? 'Indicators' : s.view === 'heatmap' ? 'Risk heatmap' : s.view === 'regional' ? 'Regional comparison' : s.view === 'profile' ? 'Country profile' : 'Compare countries',
+
+      goOverview: this.goOverview, goRanking: this.goRanking, goIndicators: this.goIndicators, goHeatmap: this.goHeatmap, goProfile: this.goProfile, goCompare: this.goCompare,
+      navBgOverview: s.view === 'overview' ? T.hover : 'transparent', navColorOverview: s.view === 'overview' ? '#3ddad3' : '#9aa7c7',
+      navBgRanking: s.view === 'ranking' ? T.hover : 'transparent', navColorRanking: s.view === 'ranking' ? '#3ddad3' : '#9aa7c7',
+      navBgIndicators: s.view === 'indicators' ? T.hover : 'transparent', navColorIndicators: s.view === 'indicators' ? '#3ddad3' : '#9aa7c7',
+      navBgHeatmap: s.view === 'heatmap' ? T.hover : 'transparent', navColorHeatmap: s.view === 'heatmap' ? '#3ddad3' : '#9aa7c7',
+      navBgProfile: s.view === 'profile' ? T.hover : 'transparent', navColorProfile: s.view === 'profile' ? '#3ddad3' : '#9aa7c7',
+      navBgCompare: s.view === 'compare' ? T.hover : 'transparent', navColorCompare: s.view === 'compare' ? '#3ddad3' : '#9aa7c7',
+
+      indicatorList, indSelectedName: indicatorNames[si],
+      indAvg: indAvgNum.toFixed(2), indAvgColor: riskColor(indAvgNum),
+      indMaxCountry: indMax ? titleCase(indMax.c.name) : '—',
+      indFlaggedCount, indTopCountries, indRegionAvg, indDistribution,
+
+      searchQuery: s.searchQuery, setSearchQuery: this.setSearchQuery,
+      hasSearchResults: searchResults.length > 0, searchResults,
+
+      kpiTotal: totalCountries, kpiMarkets: marketsCount, kpiAvg: avgOverall, kpiCritical: criticalCount,
+      topRisk, setMapFrame: this.setMapFrame, riskDistribution, indicatorAverages,
+      topRiskHeading, topRiskSortLabel, toggleTopRiskSort: this.toggleTopRiskSort,
+      indAvgSortLabel, toggleIndAvgDir: this.toggleIndAvgDir, toggleIndAvgKey: this.toggleIndAvgKey,
+      paretoMetricOptions, paretoMetric, setParetoMetric: this.setParetoMetric,
+      paretoData, paretoExplain, paretoConclusion,
+
+      regionOptions, regionFilter: s.regionFilter, setRegionFilter: this.setRegionFilter,
+      marketsToggleBg: s.marketsOnly ? 'rgba(61,218,211,0.15)' : T.panel,
+      toggleMarketsOnly: this.toggleMarketsOnly,
+      rankingCount: rankingRows.length, rankingRows,
+      sortByName: this.sortByName, sortByOverall: this.sortByOverall,
+
+      hasSelection: !!sel,
+      selName: sel ? titleCase(sel.name) : '', selRegion: sel ? titleCase(sel.region) : '',
+      selIsMarket: sel ? sel.market : false,
+      selOverall: sel ? sel.overall.toFixed(2) : '', selColor: sel ? riskColor(sel.overall) : '#e7ecf5',
+      selLabel: sel ? riskLabel(sel.overall) : '',
+      selHasFlags: sel ? sel.redFlags.length > 0 : false, selFlagCount: sel ? sel.redFlags.length : 0,
+      selHasHighRisk: selHighRiskCount > 0, selHighRiskCount,
+      selFlagChips, selIndicatorRows,
+
+      allCountryOptions, setProfileCountry: this.setProfileCountry, profileCountryValue: s.selectedIso3 || '',
+      compareA: s.compareA, compareB: s.compareB,
+      setCompareA: this.setCompareA, setCompareB: this.setCompareB,
+      cmpAName: cA ? titleCase(cA.name) : '—', cmpBName: cB ? titleCase(cB.name) : '—',
+      cmpAOverall: cA ? cA.overall.toFixed(2) : '—', cmpBOverall: cB ? cB.overall.toFixed(2) : '—',
+      cmpAColor: cA ? riskColor(cA.overall) : '#e7ecf5', cmpBColor: cB ? riskColor(cB.overall) : '#e7ecf5',
+      cmpAFill: cA ? riskColor(cA.overall) + '48' : 'transparent', cmpBFill: cB ? riskColor(cB.overall) + '48' : 'transparent',
+      cmpARadarPoints, cmpBRadarPoints, topGaps, gapConclusion, cmpAPercentile, cmpBPercentile,
+      compareRows,
+
+      T, toggleTheme: this.toggleTheme, themeLabel, exportExcel: this.exportExcel,
+      mapExplain, mapConclusion, topRiskExplain, topRiskConclusion, distExplain, distConclusion,
+      avgIndExplain, avgIndConclusion, indTopExplain, indTopConclusion, indRegionExplain, indRegionConclusion,
+      indDistExplain, indDistConclusion, radarExplain, radarConclusion, profileBarExplain, profileBarConclusion,
+      outlierSpikes, outlierReliefs, outlierConclusion,
+      indicatorOptions, scatterX: s.scatterX, scatterY: s.scatterY, setScatterX: this.setScatterX, setScatterY: this.setScatterY,
+      scatterXName, scatterYName, scatterPoints, scatterConclusion,
+      compareExplain, compareConclusion, rankingExplain,
+      radarRings, radarAxesList, selRadarPoints, radarTickList, accent,
+      mapSrc: './world-map.html?theme=' + s.theme,
+      mapMetricOptions, mapMetric: s.mapMetric, setMapMetric: this.setMapMetric,
+      sidebarCollapsed: s.sidebarCollapsed, toggleSidebar: this.toggleSidebar,
+      sidebarOpen: !s.sidebarCollapsed, closeSidebar: this.closeSidebar,
+      sidebarBackdropOpacity: s.sidebarCollapsed ? 0 : 1,
+      sidebarBackdropPointer: s.sidebarCollapsed ? 'none' : 'auto',
+      sidebarTransform: s.sidebarCollapsed ? 'translateX(-100%)' : 'translateX(0)',
+      fullTableRows, indicatorNamesList: indicatorNames,
+      heatmapRows, heatmapCount,
+      goRegional: this.goRegional, isRegional: s.view === 'regional',
+      navBgRegional: s.view === 'regional' ? T.hover : 'transparent', navColorRegional: s.view === 'regional' ? '#3ddad3' : T.textDim2,
+      boxVarOptions, boxVariable: s.boxVariable, setBoxVariable: this.setBoxVariable, boxVarLabel,
+      boxData: activeBoxData, boxExplain, boxConclusion, boxStatsRows: activeBoxStatsRows,
+      boxChartHeading, boxStatsHeading, boxGroupLabel,
+      isCompareModeCountries, isCompareModeRegion,
+      compareModeRegionBg: isCompareModeRegion ? T.hover : 'transparent', compareModeRegionColor: isCompareModeRegion ? '#3ddad3' : T.textDim2,
+      compareModeCountriesBg: isCompareModeCountries ? T.hover : 'transparent', compareModeCountriesColor: isCompareModeCountries ? '#3ddad3' : T.textDim2,
+      setCompareModeRegion: this.setCompareModeRegion, setCompareModeCountries: this.setCompareModeCountries,
+      addCompareCountryOptions, addCompareCountry: this.addCompareCountry, clearCompareCountries: this.clearCompareCountries,
+      compareCountryChips, hasCompareCountries: compareCountryChips.length > 0,
+      profileRegionFilter: s.profileRegionFilter, setProfileRegionFilter: this.setProfileRegionFilter, profileCountryOptions,
+      topFlagged, topFlaggedExplain, topFlaggedConclusion,
+      marketCompare, marketCompareExplain, marketCompareConclusion,
+      marketGapRows, marketGapExplain, marketGapConclusion,
+      setGridMapFrame: this.setGridMapFrame,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

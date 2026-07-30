@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;font-family:'IBM Plex Sans',system-ui,sans-serif;}
+  #wrap{width:100%;height:100%;position:relative;}
+  .sphere{fill:#0d1526;}
+  .graticule{fill:none;stroke:#1c2740;stroke-width:0.5;}
+  svg{width:100%;height:100%;display:block;}
+  path.country{stroke:#0b1220;stroke-width:0.5px;cursor:pointer;transition:opacity .15s;}
+  path.country:hover{opacity:0.75;}
+  path.country.selected{stroke:#f5c451;stroke-width:2px;}
+  path.nodata{fill:#1c2536;}
+  #tip{position:absolute;pointer-events:none;background:#0f1729;border:1px solid #2a3550;color:#e7ecf5;padding:8px 12px;border-radius:6px;font-size:13px;line-height:1.4;opacity:0;transform:translate(-50%,-115%);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.4);}
+  #tip b{color:#f5c451;}
+  body.light .sphere{fill:#eef1f7;}
+  body.light .graticule{stroke:#dde3ef;}
+  body.light path.country{stroke:#ffffff;}
+  body.light path.nodata{fill:#e2e6f0;}
+  body.light #tip{background:#ffffff;border:1px solid #dde3ef;color:#1a2333;box-shadow:0 8px 24px rgba(20,30,60,0.15);}
+  body.light #tip b{color:#b8862f;}
+  #gridWrap{display:none;width:100%;height:100%;overflow-y:auto;box-sizing:border-box;padding:4px;grid-template-columns:repeat(4,1fr);gap:14px 8px;}
+  .grid-cell{display:flex;flex-direction:column;align-items:center;}
+  .grid-cell svg{width:100%;height:auto;display:block;}
+  .grid-cell-label{font-size:9.5px;margin-bottom:3px;text-align:center;line-height:1.2;color:#9aa7c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  body.light .grid-cell-label{color:#5b6579;}
+  .grid-cell-sphere{fill:#0d1526;}
+  body.light .grid-cell-sphere{fill:#eef1f7;}
+</style>
+</head>
+<body>
+<div id="wrap">
+<svg id="map"></svg>
+<div id="tip"></div>
+<div id="gridWrap"></div>
+</div>
+<script>
+let countriesData = [];
+let selectedIso3 = null;
+let byName = {};
+let noDataFill = '#1c2536';
+try {
+  const initialTheme = new URLSearchParams(location.search).get('theme');
+  if (initialTheme) applyThemeEarly(initialTheme);
+} catch (e) {}
+function applyThemeEarly(theme){
+  document.body.classList.toggle('light', theme === 'light');
+  noDataFill = theme === 'light' ? '#e2e6f0' : '#1c2536';
+}
+
+let metricLabel = 'Overall risk';
+function applyTheme(theme){
+  document.body.classList.toggle('light', theme === 'light');
+  noDataFill = theme === 'light' ? '#e2e6f0' : '#1c2536';
+  repaint();
+}
+function repaint(){
+  if (gPaths) {
+    gPaths.attr('fill', d => {
+      const rec = byName[d.properties.name];
+      return rec ? colorFor(rec.value) : noDataFill;
+    });
+  }
+}
+
+function colorFor(score){
+  if (score == null) return '#1c2536';
+  // 0 (low risk, safe) -> 10 (high risk)
+  const t = Math.max(0, Math.min(1, score/10));
+  const stops = [
+    [0.0, [46,160,120]],   // teal-green
+    [0.45,[212,178,74]],  // amber
+    [0.75,[214,110,63]],  // orange
+    [1.0, [196,58,58]]    // red
+  ];
+  for (let i=0;i<stops.length-1;i++){
+    const [t0,c0]=stops[i], [t1,c1]=stops[i+1];
+    if (t>=t0 && t<=t1){
+      const f=(t-t0)/(t1-t0);
+      const c = c0.map((v,idx)=>Math.round(v+(c1[idx]-v)*f));
+      return `rgb(${c[0]},${c[1]},${c[2]})`;
+    }
+  }
+  return '#c43a3a';
+}
+
+const svg = d3.select('#map');
+const tip = d3.select('#tip');
+let gPaths;
+let projection, path;
+let worldFeatures = null;
+let pendingGridMetrics = null;
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function renderGrid(metrics) {
+  if (!worldFeatures) { pendingGridMetrics = metrics; return; }
+  document.getElementById('map').style.display = 'none';
+  const gridWrap = document.getElementById('gridWrap');
+  gridWrap.style.display = 'grid';
+  gridWrap.innerHTML = '';
+  const cellW = 200, cellH = 112;
+  metrics.forEach(m => {
+    const cell = document.createElement('div');
+    cell.className = 'grid-cell';
+    const label = document.createElement('div');
+    label.className = 'grid-cell-label';
+    label.textContent = m.label;
+    label.title = m.label;
+    const svgEl = document.createElementNS(SVG_NS, 'svg');
+    svgEl.setAttribute('viewBox', `0 0 ${cellW} ${cellH}`);
+    const proj = d3.geoNaturalEarth1().fitSize([cellW - 6, cellH - 6], { type: 'Sphere' });
+    const gpath = d3.geoPath(proj);
+    const sphereEl = document.createElementNS(SVG_NS, 'path');
+    sphereEl.setAttribute('class', 'grid-cell-sphere');
+    sphereEl.setAttribute('d', gpath({ type: 'Sphere' }));
+    svgEl.appendChild(sphereEl);
+    worldFeatures.forEach(feat => {
+      const v = m.byName[feat.properties.name];
+      const p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('d', gpath(feat));
+      p.setAttribute('fill', v == null ? noDataFill : colorFor(v));
+      const t = document.createElementNS(SVG_NS, 'title');
+      t.textContent = feat.properties.name + (v != null ? ': ' + v.toFixed(2) : ': no data');
+      p.appendChild(t);
+      svgEl.appendChild(p);
+    });
+    cell.appendChild(label);
+    cell.appendChild(svgEl);
+    gridWrap.appendChild(cell);
+  });
+}
+
+let gSphere, gGraticule;
+function render(){
+  const bbox = document.getElementById('wrap').getBoundingClientRect();
+  const width = bbox.width || 960, height = bbox.height || 500;
+  svg.attr('viewBox', `0 0 ${width} ${height}`).attr('width', width).attr('height', height);
+  projection = d3.geoNaturalEarth1().fitSize([width-16, height-16], {type:'Sphere'});
+  path = d3.geoPath(projection);
+  if (gSphere) gSphere.attr('d', path({type:'Sphere'}));
+  if (gGraticule) gGraticule.attr('d', path(d3.geoGraticule()()));
+  if (gPaths) gPaths.attr('d', path);
+}
+
+d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(topology => {
+  const world = topojson.feature(topology, topology.objects.countries);
+  worldFeatures = world.features;
+  if (pendingGridMetrics) { renderGrid(pendingGridMetrics); pendingGridMetrics = null; }
+  gSphere = svg.append('path').attr('class','sphere');
+  gGraticule = svg.append('path').attr('class','graticule');
+  gPaths = svg.append('g').selectAll('path')
+    .data(world.features)
+    .join('path')
+    .attr('class','country')
+    .attr('fill', d => {
+      const rec = byName[d.properties.name];
+      return rec ? colorFor(rec.value) : noDataFill;
+    })
+    .on('mousemove', (event,d) => {
+      const rec = byName[d.properties.name];
+      const bounds = document.getElementById('wrap').getBoundingClientRect();
+      tip.style('left', (event.clientX - bounds.left) + 'px')
+         .style('top', (event.clientY - bounds.top) + 'px')
+         .style('opacity', 1)
+         .html(rec ? `<b>${rec.name}</b><br>${metricLabel}: <b>${rec.value.toFixed(2)}</b>/10${rec.redFlags && rec.redFlags.length ? '<br>'+rec.redFlags.length+' red flag(s)' : ''}` : `<b>${d.properties.name}</b><br>No data`);
+    })
+    .on('mouseleave', () => tip.style('opacity', 0))
+    .on('click', (event,d) => {
+      const rec = byName[d.properties.name];
+      if (rec) {
+        window.parent.postMessage({ type:'bhr-map-select', iso3: rec.iso3 }, '*');
+      }
+    });
+  render();
+  window.addEventListener('resize', render);
+  window.parent.postMessage({ type:'bhr-map-ready' }, '*');
+});
+
+window.addEventListener('message', (e) => {
+  const msg = e.data;
+  if (!msg || !msg.type) return;
+  if (msg.type === 'bhr-map-init') {
+    countriesData = msg.countries || [];
+    byName = {};
+    countriesData.forEach(c => { byName[c.mapName] = c; });
+    if (msg.metricLabel) metricLabel = msg.metricLabel;
+    if (msg.theme) document.body.classList.toggle('light', msg.theme === 'light'), noDataFill = msg.theme === 'light' ? '#e2e6f0' : '#1c2536';
+    repaint();
+  } else if (msg.type === 'bhr-map-grid-init') {
+    if (msg.theme) { document.body.classList.toggle('light', msg.theme === 'light'); noDataFill = msg.theme === 'light' ? '#e2e6f0' : '#1c2536'; }
+    renderGrid(msg.metrics || []);
+  } else if (msg.type === 'bhr-map-highlight') {
+    selectedIso3 = msg.iso3;
+    if (gPaths) {
+      gPaths.classed('selected', d => {
+        const rec = byName[d.properties.name];
+        return rec && rec.iso3 === selectedIso3;
+      });
+    }
+  }
+});
+</script>
+</body>
+</html>

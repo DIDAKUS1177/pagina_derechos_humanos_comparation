@@ -1,0 +1,10 @@
+# Source documents (not needed for the static dashboard)
+*.pdf
+*.xlsx
+*.xls
+uploads/
+
+# Dev/scratch files
+scratch_*.json
+.thumbnail
+pasted-*.png

@@ -1,0 +1,9 @@
+{
+  "_comment": "Credenciales de acceso al dashboard BHR Country Risk Compass. Autenticación solo en el cliente (demo/interno) — ver notas de seguridad en la revisión entregada.",
+  "users": [
+    { "username": "maria", "password": "mariaF4UZE" },
+    { "username": "diego", "password": "diegocgfpx" },
+    { "username": "repsol", "password": "repsolRJjZH" },
+    { "username": "bhr", "password": "bhrEyNiw" }
+  ]
+}
